@@ -4,7 +4,7 @@ import { LegalPage, type LegalSection } from '@/components/LegalPage'
 export const metadata: Metadata = {
   title: 'Terms of Use',
   description:
-    'Draft terms of use for the SMACKGYM pre-launch demonstration website.',
+    'Draft terms for the SMACKGYM pre-launch demonstration, Performance Check, Training Profile, 30-day experience and professional application journeys.',
 }
 
 const TERMS_SECTIONS: LegalSection[] = [
@@ -12,53 +12,67 @@ const TERMS_SECTIONS: LegalSection[] = [
     id: 'demo-terms',
     heading: '1. Demonstration website',
     paragraphs: [
-      'These draft terms govern use of the SMACKGYM pre-launch demonstration website. SMACKGYM is an app-based personal fitness and sports performance coaching product in development.',
-      'The website is provided to explain the planned product, demonstrate the intended customer journeys and collect feedback during pre-launch research. It is not a live commercial training service, medical service or completed app subscription.',
+      'These draft terms govern use of the SMACKGYM pre-launch demonstration website. SMACKGYM is an app-based personal fitness and sports performance coaching ecosystem in development for individuals, athletes, professional coaches and sports organisations.',
+      'The website explains the planned product, demonstrates three independent journeys and collects pre-launch research. It is not a live commercial training service, medical service, completed app subscription or operational coach marketplace.',
     ],
   },
   {
     id: 'eligibility',
     heading: '2. Adult audience and eligibility',
     paragraphs: [
-      'The initial assessment and proposed pilot are intended for people aged 18 or older. By confirming your age and continuing into the assessment, early-access or Founding Athlete journeys, you confirm that you meet this requirement.',
-      'Visitors under 18 may browse public information but must not submit personal assessment answers or apply to the adult pilot.',
+      'The Performance Check, 30-day experience, Founding Athlete Programme and professional application journeys are intended for people aged 18 or older. By confirming your age and continuing, you confirm that you meet this requirement.',
+      'Visitors under 18 may browse public information but must not submit personal assessment answers, Training Profile responses or professional applications.',
     ],
   },
   {
     id: 'simulation',
     heading: '3. Simulated services and no real submissions',
     paragraphs: [
-      'Waitlist registration, email verification, research submission and Founding Athlete application screens are simulations. No email is sent, no payment is taken and no real customer database is updated through this demo.',
+      'Performance Check results, Training Profile submission, email verification, 30-day entitlement, Founding Athlete, Founding Coach and organisation partnership screens are simulations. No email is sent, no payment is taken and no real customer database is updated through this demo.',
       'You should not enter sensitive personal, medical, financial or confidential information into the demonstration forms. Demo state stays in memory for the current browser tab and can be cleared with the Reset Demo control or by reloading the page.',
     ],
   },
   {
     id: 'assessment',
-    heading: '4. Performance Assessment and score',
+    heading: '4. Performance Check and Personal Performance Report',
     paragraphs: [
-      'The Performance Score is a self-reported training habits assessment based on the answers you choose during the demo. It is not a scientifically validated measurement of athletic ability, medical condition, injury risk or readiness to train.',
+      'The Performance Check and Performance Score are self-reported training habits assessments based on the answers you choose. Your Personal Performance Report is displayed immediately after assessment completion and remains available without registration.',
+      'The report is not a scientifically validated measurement of athletic ability, medical condition, injury risk or readiness to train.',
       'Scores and recommendations are general educational information only. They do not replace advice from a qualified coach, doctor, physiotherapist, dietitian or other appropriate professional. Do not delay seeking professional advice because of information on this website.',
     ],
   },
   {
     id: 'early-access',
-    heading: '5. Early access and verification',
+    heading: '5. 30-day SMACKGYM experience',
     paragraphs: [
-      'Joining the early-access waiting list in a future live service may require a valid email address and confirmation that you are aged 18 or older. Marketing consent will remain optional and separate from waiting-list registration.',
-      'A place on the waiting list does not create a contract, guarantee access to a particular feature, guarantee a launch date or guarantee selection for any testing programme.',
+      'The planned offer is 30 days of complimentary access to eligible SMACKGYM app features. To claim and save the future entitlement, you must complete both the Performance Check and the five-question Training Profile, register as an adult and verify your email address.',
+      'The 30-day period begins only when eligible app access is activated. It does not begin when you register or join the waiting list. The app is not yet available, and no launch date is guaranteed.',
+      'No payment is required for the 30-day experience, and there is no automatic subscription commitment. You will not be charged automatically when the complimentary period ends. Any future paid plan would require clear, separate agreement.',
+      'Access to particular features, activation timing and availability may depend on the product testing stage, device support and eligibility.',
     ],
   },
   {
     id: 'research-price',
-    heading: '6. Customer Discovery research and price ranges',
+    heading: '6. Training Profile research and price ranges',
     paragraphs: [
-      'Customer Discovery questions are optional market research. Skipping individual questions or the whole questionnaire does not affect an early-access registration.',
-      'Spending and willingness-to-pay ranges are used to understand current costs and affordability. Research amounts are shown in USD for this demonstration, with future localisation planned by country and currency. They are not confirmed SMACKGYM prices, offers, quotes or purchase commitments, and no final pricing, billing term or subscription plan has been agreed.',
+      'The Training Profile is both a personalisation step and optional market research. You can skip individual questions or all five questions, and your answers also help SMACKGYM improve its product.',
+      'Completing or skipping questions does not require positive feedback, and skipping does not remove eligibility for the 30-day experience. Pricing answers are never used to determine training recommendations or eligibility.',
+      'Spending and willingness-to-pay ranges are used only to understand current costs and affordability in aggregate. Research amounts are shown in USD for this demonstration, with future localisation planned by country and currency. They are not confirmed SMACKGYM prices, offers, quotes or purchase commitments.',
+      'No final pricing, billing term, commission rate or subscription plan has been approved.',
+    ],
+  },
+  {
+    id: 'feedback',
+    heading: '7. Voluntary feedback and product analytics',
+    paragraphs: [
+      'During a future 30-day experience, SMACKGYM may invite voluntary feedback at five intervals: days 1–7 for onboarding and usability; days 8–14 for training relevance and personalisation; days 15–21 for engagement, consistency and missing features; days 22–28 for satisfaction and perceived value; and days 29–30 for final feedback and future subscription interest.',
+      'Feedback is voluntary at every interval. Skipping a request or giving critical feedback will never remove access, shorten the experience or change the expiry date.',
+      'Product analytics will be used only with appropriate consent and to understand actual product behaviour. Analytics consent remains separate from registration, reward eligibility and marketing consent.',
     ],
   },
   {
     id: 'founding-programme',
-    heading: '7. Founding Athlete Programme',
+    heading: '8. Founding Athlete Programme',
     paragraphs: [
       'The Founding Athlete Programme is a proposed early product-testing initiative for a limited group of adults. The proposed testing period is 28 days and may involve product access, weekly feedback and an optional interview.',
       'Submitting an application does not mean you have been accepted. Applications are reviewed before invitations are issued, places are limited and SMACKGYM may decline or postpone applications at its discretion.',
@@ -66,16 +80,28 @@ const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    id: 'planned-features',
-    heading: '8. Planned product capabilities',
+    id: 'professional-applications',
+    heading: '9. Founding Coach and organisation partnerships',
     paragraphs: [
-      'Training, nutrition, recovery, learning and progress features described on this website are planned capabilities in development. They are not presented as currently available features, and their scope, timing, platform support or availability may change.',
+      'Submitting a Founding Coach application does not approve you as a coach, verify your qualifications, create a storefront or grant access to the marketplace. Applications are reviewed by the SMACKGYM team, and qualifications and certifications are checked separately before any approval.',
+      'Submitting an organisation partnership enquiry does not guarantee a partnership, pilot place, commercial agreement or access to unreleased technology. Any pilot or partnership would be agreed separately with clear privacy, access and participation terms.',
+      'SMACKGYM does not guarantee sales, earnings, customers, audience reach or commercial outcomes for coaches or organisations.',
+      'Coach and organisation journeys create separate records from individual users and are subject to their own review, verification and approval steps.',
+    ],
+  },
+  {
+    id: 'planned-features',
+    heading: '10. Planned marketplace and product capabilities',
+    paragraphs: [
+      'Training, nutrition, recovery, learning, progress and organisation features described on this website are planned capabilities in development. They are not presented as currently available features, and their scope, timing, platform support or availability may change.',
+      'A future coach marketplace is planned to support verified coach profiles, storefronts, programme creation and pricing, exercise demonstrations, publishing and approval, purchases, secure payments, payouts, reviews, refunds, safety review, content ownership and access permissions. It is not operational.',
+      'Live marketplace payments and commission arrangements will not be activated until commercial terms, coach verification, programme safety standards and legal requirements have been approved and published. No commission rates have been announced.',
       'Nothing on this website should be interpreted as a launch date, service-level commitment, accuracy guarantee or promise that a particular feature will be included in a future release.',
     ],
   },
   {
     id: 'acceptable-use',
-    heading: '9. Acceptable use',
+    heading: '11. Acceptable use',
     bullets: [
       'Do not attempt to interfere with, disrupt or gain unauthorised access to the website or its supporting infrastructure.',
       'Do not submit another person’s private information without their authorisation.',
@@ -85,7 +111,7 @@ const TERMS_SECTIONS: LegalSection[] = [
   },
   {
     id: 'content-liability',
-    heading: '10. Content, third-party links and liability',
+    heading: '12. Content, third-party links and liability',
     paragraphs: [
       'SMACKGYM and its branding, copy, visual design and demonstration logic are protected by applicable intellectual property laws. Third-party names, platforms and images remain the property of their respective owners.',
       'Any third-party links are provided for convenience and do not imply endorsement. This pre-launch website is provided on an “as available” basis for demonstration and research; to the extent permitted by law, SMACKGYM is not liable for losses arising solely from reliance on the demo.',
@@ -94,7 +120,7 @@ const TERMS_SECTIONS: LegalSection[] = [
   },
   {
     id: 'changes-law',
-    heading: '11. Changes and governing law',
+    heading: '13. Changes and governing law',
     paragraphs: [
       'These terms are a pre-launch draft and will be reviewed before any commercial launch, paid service or live personal-data collection. Updated terms will be published with the live service.',
       'The final governing law, dispute-resolution process and contact details have not yet been confirmed and will be added before launch.',
@@ -107,7 +133,7 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Terms of use"
       title="Terms of use"
-      description="Draft terms for using the SMACKGYM pre-launch demonstration, assessment, research and Founding Athlete application journeys."
+      description="Draft terms for using the SMACKGYM pre-launch demonstration, Performance Check, Training Profile, 30-day experience, coach and organisation application journeys."
       lastUpdated="December 2026"
       sections={TERMS_SECTIONS}
     />

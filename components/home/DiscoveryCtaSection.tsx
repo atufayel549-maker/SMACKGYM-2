@@ -37,7 +37,7 @@ export function DiscoveryCtaSection() {
           <h2 className="display-title mt-5 max-w-3xl text-5xl text-white sm:text-6xl lg:text-7xl">
             Let&apos;s understand
             <br />
-            your <span className="text-lime">training?</span>
+            your <span className="text-lime">training.</span>
           </h2>
           <div className="mt-6 max-w-xl space-y-3 text-base leading-7 text-muted sm:text-lg">
             <p>

@@ -23,30 +23,69 @@ type PreviewId =
   | 'home'
   | 'assessment'
   | 'sample-results'
+  | 'training-profile'
+  | 'combined-reward'
   | 'early-access'
   | 'verify'
   | 'welcome'
-  | 'discovery'
   | 'founding'
-  | 'application'
-  | 'confirmation'
+  | 'founding-application'
+  | 'founding-confirmation'
+  | 'coaches'
+  | 'coach-application'
+  | 'coach-confirmation'
+  | 'partners'
+  | 'partner-application'
+  | 'partner-confirmation'
+  | 'admin'
+  | 'experience-claimed'
+  | 'experience-invited'
+  | 'experience-active'
+  | 'experience-expired'
 
-const PREVIEW_ACTIONS = [
-  { id: 'home', label: 'Homepage', Icon: Activity },
-  { id: 'assessment', label: 'Assessment', Icon: Target },
-  { id: 'sample-results', label: 'Sample results', Icon: LineChart },
-  { id: 'early-access', label: 'Early-access registration', Icon: Mail },
-  { id: 'verify', label: 'Email verification', Icon: ShieldCheck },
-  { id: 'welcome', label: 'Waitlist confirmation', Icon: CheckCircle2 },
-  { id: 'discovery', label: 'Customer Discovery', Icon: MessageSquare },
-  { id: 'founding', label: 'Founding Athlete landing', Icon: Trophy },
-  { id: 'application', label: 'Founding Athlete application', Icon: UserCheck },
-  { id: 'confirmation', label: 'Application confirmation', Icon: CalendarDays },
-] as const satisfies ReadonlyArray<{
+interface PreviewAction {
   id: PreviewId
   label: string
   Icon: typeof Activity
-}>
+}
+
+const PREVIEW_GROUPS: Array<{
+  label: string
+  actions: PreviewAction[]
+}> = [
+  {
+    label: 'Individual journeys',
+    actions: [
+      { id: 'home', label: 'Homepage', Icon: Activity },
+      { id: 'assessment', label: 'Performance Check', Icon: Target },
+      { id: 'sample-results', label: 'Sample Performance Report', Icon: LineChart },
+      { id: 'training-profile', label: 'Training Profile', Icon: MessageSquare },
+      { id: 'combined-reward', label: 'Combined assessment reward', Icon: Trophy },
+      { id: 'early-access', label: '30-day registration', Icon: Mail },
+      { id: 'verify', label: 'Email verification', Icon: ShieldCheck },
+      { id: 'welcome', label: 'Entitlement confirmation', Icon: CheckCircle2 },
+      { id: 'founding', label: 'Founding Athlete landing', Icon: Trophy },
+      { id: 'founding-application', label: 'Founding Athlete application', Icon: UserCheck },
+      { id: 'founding-confirmation', label: 'Founding Athlete confirmation', Icon: CalendarDays },
+    ],
+  },
+  {
+    label: 'Coaches, organisations and internal',
+    actions: [
+      { id: 'coaches', label: 'For Coaches landing', Icon: UserCheck },
+      { id: 'coach-application', label: 'Founding Coach application', Icon: UserCheck },
+      { id: 'coach-confirmation', label: 'Founding Coach confirmation', Icon: CheckCircle2 },
+      { id: 'partners', label: 'For Organisations landing', Icon: Activity },
+      { id: 'partner-application', label: 'Partnership enquiry form', Icon: CalendarDays },
+      { id: 'partner-confirmation', label: 'Partnership confirmation', Icon: CheckCircle2 },
+      { id: 'admin', label: 'Internal review dashboard', Icon: Target },
+      { id: 'experience-claimed', label: 'Experience: claimed', Icon: ShieldCheck },
+      { id: 'experience-invited', label: 'Experience: invited', Icon: ShieldCheck },
+      { id: 'experience-active', label: 'Experience: active', Icon: ShieldCheck },
+      { id: 'experience-expired', label: 'Experience: expired', Icon: ShieldCheck },
+    ],
+  },
+]
 
 export function DemoPanel() {
   const router = useRouter()
@@ -66,6 +105,12 @@ export function DemoPanel() {
     } else if (id === 'sample-results') {
       demo.loadDemoAssessment()
       router.push('/assessment/results')
+    } else if (id === 'training-profile') {
+      demo.openDiscovery(true)
+      router.push('/customer-discovery')
+    } else if (id === 'combined-reward') {
+      demo.loadDemoCompletedJourney()
+      router.push('/customer-discovery')
     } else if (id === 'early-access') {
       router.push('/early-access')
     } else if (id === 'verify') {
@@ -74,17 +119,42 @@ export function DemoPanel() {
     } else if (id === 'welcome') {
       demo.loadDemoWaitlist(true)
       router.push('/welcome')
-    } else if (id === 'discovery') {
-      demo.openDiscovery(true)
-      router.push('/customer-discovery')
     } else if (id === 'founding') {
       router.push('/founding-athletes')
-    } else if (id === 'application') {
+    } else if (id === 'founding-application') {
       demo.loadDemoProfile()
       router.push('/founding-athletes/apply')
-    } else {
+    } else if (id === 'founding-confirmation') {
       demo.loadDemoApplication()
       router.push('/founding-athletes/confirmation')
+    } else if (id === 'coaches') {
+      router.push('/coaches')
+    } else if (id === 'coach-application') {
+      router.push('/coaches/apply')
+    } else if (id === 'coach-confirmation') {
+      demo.loadDemoCoachApplication()
+      router.push('/coaches/confirmation')
+    } else if (id === 'partners') {
+      router.push('/partners')
+    } else if (id === 'partner-application') {
+      router.push('/partners/apply')
+    } else if (id === 'partner-confirmation') {
+      demo.loadDemoPartnerEnquiry()
+      router.push('/partners/confirmation')
+    } else if (id === 'admin') {
+      router.push('/admin')
+    } else if (id === 'experience-claimed') {
+      demo.loadDemoExperience('claimed')
+      router.push('/admin')
+    } else if (id === 'experience-invited') {
+      demo.loadDemoExperience('invited')
+      router.push('/admin')
+    } else if (id === 'experience-active') {
+      demo.loadDemoExperience('active')
+      router.push('/admin')
+    } else {
+      demo.loadDemoExperience('expired')
+      router.push('/admin')
     }
     setOpen(false)
   }
@@ -119,16 +189,23 @@ export function DemoPanel() {
           </div>
 
           <div className="max-h-[min(62vh,35rem)] overflow-y-auto p-2">
-            {PREVIEW_ACTIONS.map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => preview(id)}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-muted transition hover:bg-surface hover:text-white"
-              >
-                <Icon size={15} className="shrink-0 text-lime" aria-hidden="true" />
-                <span>{label}</span>
-              </button>
+            {PREVIEW_GROUPS.map((group) => (
+              <div key={group.label} className="mb-2 last:mb-0">
+                <p className="px-3 pb-1.5 pt-2 text-[0.56rem] font-bold uppercase tracking-[0.16em] text-muted/70">
+                  {group.label}
+                </p>
+                {group.actions.map(({ id, label, Icon }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => preview(id)}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-muted transition hover:bg-surface hover:text-white"
+                  >
+                    <Icon size={15} className="shrink-0 text-lime" aria-hidden="true" />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
 

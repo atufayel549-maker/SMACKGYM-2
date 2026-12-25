@@ -379,7 +379,7 @@ export const DIMENSION_RECOMMENDATIONS: Record<
       'A few consistent notes are more useful than an occasional perfect log.',
     actions: [
       'Record one performance marker and one effort note after each key session.',
-      'Review the week every seven days for patterns, not just single results.',
+      'Review the week each week for patterns, not just single results.',
       'Change one training variable based on what the review shows.',
     ],
   },

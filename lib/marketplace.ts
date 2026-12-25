@@ -131,7 +131,7 @@ export interface MarketplaceArchitecture {
   commissionRatesApproved: false
   coachVerificationRequired: true
   programmeSafetyReviewRequired: true
-  legalApprovalRequired: true
+  legalApprovalRequired: boolean
   requiredCapabilities: string[]
   accessPermissions: MarketplaceAccessPermission[]
 }

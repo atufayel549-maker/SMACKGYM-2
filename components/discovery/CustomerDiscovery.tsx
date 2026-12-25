@@ -34,7 +34,7 @@ export function CustomerDiscovery() {
           <>
             Let&apos;s understand
             <br />
-            your <span className="text-lime">training?</span>
+            your <span className="text-lime">training.</span>
           </>
         }
         description="Tell us about your training experience and help us build a personal coach that works for you. Your answers will also help SMACKGYM improve its product."

@@ -403,7 +403,7 @@ export function AssessmentWizard() {
                   disabled={Boolean(ageBlocked)}
                 >
                   {isLastStep
-                    ? 'View my Performance Score'
+                    ? 'View my Performance Report'
                     : isContext && step === CONTEXT_QUESTIONS.length - 1
                       ? 'Start habits questions'
                       : 'Continue'}

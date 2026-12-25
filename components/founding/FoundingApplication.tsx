@@ -71,7 +71,7 @@ const PROFILE_SOURCE: Record<FoundingProfileField, string> = {
   trainingLevel: 'Assessment',
   mainGoal: 'Assessment',
   trainingFrequency: 'Assessment',
-  biggestChallenge: 'Customer Discovery',
+  biggestChallenge: 'Training Profile',
   valuableFeature: 'Application form',
 }
 
@@ -324,7 +324,7 @@ export function FoundingApplication() {
             <span className="text-lime">Less repetition.</span>
           </>
         }
-        description="We have reused what you already shared in the Performance Assessment and Customer Discovery. You only need to answer what is missing."
+        description="We have reused what you already shared in the Performance Check and Training Profile. You only need to answer what is missing."
       />
 
       <section className="relative overflow-hidden py-10 sm:py-16">
@@ -385,7 +385,7 @@ export function FoundingApplication() {
                   href="/customer-discovery"
                   className="text-muted underline decoration-line underline-offset-4 hover:text-lime"
                 >
-                  Customer Discovery
+                  Training Profile
                 </Link>{' '}
                 without losing this draft.
               </p>
