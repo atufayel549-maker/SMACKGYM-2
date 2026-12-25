@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ink: #101212;
+  --surface: #1b1e1e;
+  --line: #343838;
+  --lime: #c7ff00;
+  --muted: #aeb7b4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 80% -10%, rgba(199, 255, 0, 0.08), transparent 24rem),
+    var(--ink);
+  color: #ffffff;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-style: normal;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--lime);
+  }
+}
+
+@layer components {
+  .display-title {
+    @apply font-display uppercase leading-[0.92] tracking-[0.01em];
+  }
+
+  .eyebrow {
+    @apply text-[0.68rem] font-bold uppercase tracking-[0.22em] text-lime;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+
+  .field-shell {
+    @apply w-full rounded-xl border border-line bg-ink px-4 py-3.5 text-base text-white outline-none transition placeholder:text-muted/60 focus:border-lime;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

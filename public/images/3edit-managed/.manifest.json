@@ -1,0 +1,46 @@
+{
+  "assets": [
+    {
+      "sourceUrl": "pexels:8478708:https://www.pexels.com/photo/woman-in-pink-activewear-throwing-a-punch-8478708/",
+      "localPath": "/images/3edit-managed/pexels-yaroslav-shuraev-5a037738349edb2a12b3.jpg",
+      "filePath": "public/images/3edit-managed/pexels-yaroslav-shuraev-5a037738349edb2a12b3.jpg",
+      "hash": "5a037738349edb2a12b3",
+      "createdAt": "2026-12-25T17:13:48.966Z"
+    },
+    {
+      "sourceUrl": "pexels:36843672:https://www.pexels.com/photo/black-and-white-soccer-training-session-36843672/",
+      "localPath": "/images/3edit-managed/pexels-stephen-leonardi-af7b0a1136a9d4b1fa0e.jpg",
+      "filePath": "public/images/3edit-managed/pexels-stephen-leonardi-af7b0a1136a9d4b1fa0e.jpg",
+      "hash": "af7b0a1136a9d4b1fa0e",
+      "createdAt": "2026-12-25T17:13:49.383Z"
+    },
+    {
+      "sourceUrl": "pexels:31723741:https://www.pexels.com/photo/intense-cricket-action-on-mumbai-field-31723741/",
+      "localPath": "/images/3edit-managed/pexels-princeton-dsouza-98986c12ed03c2e7f4eb.jpg",
+      "filePath": "public/images/3edit-managed/pexels-princeton-dsouza-98986c12ed03c2e7f4eb.jpg",
+      "hash": "98986c12ed03c2e7f4eb",
+      "createdAt": "2026-12-25T17:13:49.635Z"
+    },
+    {
+      "sourceUrl": "pexels:6388985:https://www.pexels.com/photo/a-man-exercising-in-a-gym-6388985/",
+      "localPath": "/images/3edit-managed/pexels-tima-miroshnichenko-4d886811abc789482a6e.jpg",
+      "filePath": "public/images/3edit-managed/pexels-tima-miroshnichenko-4d886811abc789482a6e.jpg",
+      "hash": "4d886811abc789482a6e",
+      "createdAt": "2026-12-25T17:13:49.833Z"
+    },
+    {
+      "sourceUrl": "pexels:39423291:https://www.pexels.com/photo/athlete-training-with-ladder-drills-outdoors-39423291/",
+      "localPath": "/images/3edit-managed/pexels-franco-monsalvo-7e41c8033a5c052fa5db.jpg",
+      "filePath": "public/images/3edit-managed/pexels-franco-monsalvo-7e41c8033a5c052fa5db.jpg",
+      "hash": "7e41c8033a5c052fa5db",
+      "createdAt": "2026-12-25T17:13:50.442Z"
+    },
+    {
+      "sourceUrl": "pexels:7187953:https://www.pexels.com/photo/sport-ball-strength-football-7187953/",
+      "localPath": "/images/3edit-managed/pexels-rdne-stock-project-ec1bb8ba862ccbe70f8b.jpg",
+      "filePath": "public/images/3edit-managed/pexels-rdne-stock-project-ec1bb8ba862ccbe70f8b.jpg",
+      "hash": "ec1bb8ba862ccbe70f8b",
+      "createdAt": "2026-12-25T17:13:50.908Z"
+    }
+  ]
+}
