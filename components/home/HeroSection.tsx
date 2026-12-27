@@ -56,10 +56,6 @@ export function HeroSection() {
               Join the waiting list
               <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/assessment" variant="secondary">
-              Discover your Performance Score
-              <ArrowUpRight size={16} strokeWidth={2.7} aria-hidden="true" />
-            </ButtonLink>
             <ButtonLink href="/30-days" variant="secondary">
               Unlock 30 days free
               <ArrowUpRight size={16} strokeWidth={2.7} aria-hidden="true" />
