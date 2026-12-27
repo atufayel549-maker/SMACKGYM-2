@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { WelcomeClient } from '@/components/early-access/WelcomeClient'
 
 export const metadata: Metadata = {
-  title: 'Your 30 Days Are Saved',
+  title: 'Your Waiting List and Next Steps',
   description:
-    'Your SMACKGYM email is verified and your future 30-day entitlement is saved. Continue your Training Profile or explore the Founding Athlete Programme.',
+    'View your SMACKGYM waiting-list confirmation. Build your performance profile and answer all five questions to unlock your future 30-day experience.',
 }
 
 export default function WelcomePage() {

@@ -8,6 +8,7 @@ import {
   EXPERIENCE_STATUS_LABELS,
 } from '@/lib/experience'
 import { cn } from '@/lib/cn'
+import { hasCompletedDiscovery } from '@/lib/discovery'
 
 interface CombinedRewardCardProps {
   compact?: boolean
@@ -20,7 +21,7 @@ export function CombinedRewardCard({
 }: CombinedRewardCardProps) {
   const { state } = useDemo()
   const assessmentComplete = Boolean(state.assessment.completedAt)
-  const profileComplete = state.discovery.completed
+  const profileComplete = hasCompletedDiscovery(state.discovery)
 
   if (!assessmentComplete || !profileComplete) {
     return null

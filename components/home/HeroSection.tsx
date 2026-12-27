@@ -51,13 +51,17 @@ export function HeroSection() {
             Get stronger. Get fitter. Get faster. Perform better.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <ButtonLink href="/#early-access" className="sm:w-auto">
               Join the waiting list
               <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/assessment" variant="secondary">
               Discover your Performance Score
+              <ArrowUpRight size={16} strokeWidth={2.7} aria-hidden="true" />
+            </ButtonLink>
+            <ButtonLink href="/30-days" variant="secondary">
+              Unlock 30 days free
               <ArrowUpRight size={16} strokeWidth={2.7} aria-hidden="true" />
             </ButtonLink>
           </div>

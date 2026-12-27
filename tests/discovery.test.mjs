@@ -8,6 +8,7 @@ import {
   getDiscoveryAnswerLabel,
   getDiscoveryDetailKey,
   getDiscoveryQuestions,
+  hasCompletedDiscovery,
 } from '../lib/discovery.ts'
 
 const EXPECTED_TITLES = [
@@ -17,6 +18,36 @@ const EXPECTED_TITLES = [
   'How much do you currently spend each month on fitness apps, training programmes or personal coaching?',
   'How much would you realistically pay per month for a personal fitness and sports performance coach that meets your needs?',
 ]
+
+test('the reward requires a submitted valid answer to every question', () => {
+  const answers = Object.fromEntries(DISCOVERY_QUESTIONS.map((question) => [
+    question.key, question.options[0].value,
+  ]))
+  assert.equal(hasCompletedDiscovery({ completed: true, answers, skipped: [] }), true)
+  assert.equal(hasCompletedDiscovery({ completed: false, answers, skipped: [] }), false)
+  assert.equal(hasCompletedDiscovery({ completed: true, answers: {}, skipped: DISCOVERY_KEYS }), false)
+
+  for (const key of DISCOVERY_KEYS) {
+    const partial = { ...answers }
+    delete partial[key]
+    assert.equal(hasCompletedDiscovery({ completed: true, answers: partial, skipped: [] }), false)
+    assert.equal(hasCompletedDiscovery({ completed: true, answers, skipped: [key] }), false)
+    assert.equal(hasCompletedDiscovery({ completed: true, answers: { ...answers, [key]: 'invalid' }, skipped: [] }), false)
+  }
+})
+
+test('price choices and omitted written details never block completion', () => {
+  const answers = Object.fromEntries(DISCOVERY_QUESTIONS.map((question) => [
+    question.key, question.options[0].value,
+  ]))
+  for (const question of DISCOVERY_QUESTIONS.slice(3)) {
+    for (const option of question.options) {
+      assert.equal(hasCompletedDiscovery({
+        completed: true, answers: { ...answers, [question.key]: option.value }, skipped: [],
+      }), true)
+    }
+  }
+})
 
 test('customer discovery contains exactly five primary questions in order', () => {
   assert.equal(DISCOVERY_QUESTIONS.length, 5)

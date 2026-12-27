@@ -101,7 +101,7 @@ export function DiscoveryQuestionnaire({
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-muted">
           <MessageSquare size={14} className="text-lime" aria-hidden="true" />
-          Training Profile · optional answers
+          Training Profile · answer all five to unlock
         </div>
         <button
           type="button"
@@ -259,7 +259,8 @@ export function DiscoveryQuestionnaire({
       </div>
 
       <p className="mt-5 text-center text-xs leading-5 text-muted/70">
-        Your answers also help SMACKGYM improve its product. Pricing answers
+        You can skip questions, but all five need an answer to unlock 30 days.
+        Written details are optional. Your answers also help SMACKGYM improve its product. Pricing choices
         never determine eligibility, and positive feedback is never required to
         unlock 30 days.
       </p>

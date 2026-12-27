@@ -6,6 +6,7 @@ import { DiscoveryDialog } from '@/components/discovery/DiscoveryDialog'
 import { CombinedRewardCard } from '@/components/experience/CombinedRewardCard'
 import { Button } from '@/components/ui/Button'
 import { useDemo } from '@/context/DemoProvider'
+import { hasCompletedDiscovery } from '@/lib/discovery'
 
 const PROGRESS_BARS = [0, 1, 2, 3, 4]
 
@@ -13,10 +14,10 @@ export function DiscoveryCtaSection() {
   const [open, setOpen] = useState(false)
   const { state, openDiscovery } = useDemo()
   const assessmentComplete = Boolean(state.assessment.completedAt)
-  const profileComplete = state.discovery.completed
+  const profileComplete = hasCompletedDiscovery(state.discovery)
 
   const startDiscovery = () => {
-    if (!state.discovery.completed) {
+    if (!profileComplete) {
       openDiscovery(false)
     }
     setOpen(true)
@@ -109,8 +110,9 @@ export function DiscoveryCtaSection() {
             ))}
           </div>
           <p className="mt-6 max-w-sm text-sm leading-6 text-muted">
-            One question at a time. Every answer is optional, and skipping never
-            affects your 30-day reward.
+            One question at a time. Answer all five to unlock your 30-day
+            reward. Written details are optional; your waiting-list place
+            does not depend on answering these questions.
           </p>
         </div>
       </div>

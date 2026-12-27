@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { useDemo } from '@/context/DemoProvider'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -20,9 +20,6 @@ export function HomeEarlyAccessForm() {
   )
   const [marketingConsent, setMarketingConsent] = useState(
     existing?.marketingConsent ?? false,
-  )
-  const [analyticsConsent, setAnalyticsConsent] = useState(
-    existing?.analyticsConsent ?? false,
   )
   const [emailError, setEmailError] = useState<string | null>(null)
   const [ageError, setAgeError] = useState<string | null>(null)
@@ -69,7 +66,7 @@ export function HomeEarlyAccessForm() {
         email: cleanEmail,
         ageConfirmed,
         marketingConsent,
-        analyticsConsent,
+        analyticsConsent: existing?.analyticsConsent ?? false,
       })
       setSubmitting(false)
       router.push('/verify')
@@ -85,10 +82,10 @@ export function HomeEarlyAccessForm() {
         <div className="mb-5 flex flex-col items-center justify-center gap-2 rounded-2xl border border-lime/25 bg-lime/[0.06] px-4 py-3 text-sm text-[#D7DDDA] sm:flex-row">
           <span className="inline-flex items-center gap-2">
             <CheckCircle2 size={16} className="text-lime" aria-hidden="true" />
-            Your 30-day entitlement is saved.
+            You have joined the waiting list in this preview.
           </span>
           <Link href="/welcome" className="font-semibold text-lime hover:text-white">
-            View my 30 days
+            View my next steps
           </Link>
         </div>
       ) : null}
@@ -192,20 +189,6 @@ export function HomeEarlyAccessForm() {
             </span>
           </label>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface/70 px-4 py-3 text-sm leading-5 text-[#D7DDDA] transition hover:border-muted">
-            <input
-              type="checkbox"
-              checked={analyticsConsent}
-              onChange={(event) => setAnalyticsConsent(event.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-line bg-ink"
-            />
-            <span>
-              Allow optional product analytics to help improve SMACKGYM.
-              <span className="mt-1 block text-xs leading-5 text-muted">
-                Optional and separate from registration and marketing consent.
-              </span>
-            </span>
-          </label>
         </div>
 
         {formError ? (
@@ -226,6 +209,9 @@ export function HomeEarlyAccessForm() {
           is sent.
         </p>
       </form>
+      <div className="mt-6 text-center">
+        <ButtonLink href="/30-days" variant="secondary">Unlock 30 days free · two steps</ButtonLink>
+      </div>
     </div>
   )
 }

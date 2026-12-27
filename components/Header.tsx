@@ -10,6 +10,7 @@ import { cn } from '@/lib/cn'
 const NAV_LINKS = [
   { label: 'How It Works', href: '/#how-it-works', match: '/' },
   { label: 'Performance Check', href: '/assessment', match: '/assessment' },
+  { label: '30 Days Free', href: '/30-days', match: '/30-days' },
   { label: 'For Coaches', href: '/coaches', match: '/coaches' },
   { label: 'For Organisations', href: '/partners', match: '/partners' },
 ]
@@ -36,7 +37,7 @@ export function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-4 xl:gap-7 lg:flex"
         >
           {NAV_LINKS.map((link) => (
             <Link

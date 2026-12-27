@@ -64,6 +64,7 @@ import type {
 import {
   DISCOVERY_CURRENCY,
   DISCOVERY_KEYS,
+  DISCOVERY_QUESTIONS,
   createDiscoverySnapshot,
   getDiscoveryDetailKey,
   hasCompletedDiscovery,
@@ -393,6 +394,20 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const openDiscovery = useCallback((reset = false) => {
     setState((previous) => {
       if (!reset && previous.discovery.started) {
+        if (previous.discovery.completed && !hasCompletedDiscovery(previous.discovery)) {
+          const firstMissing = DISCOVERY_QUESTIONS.findIndex((question) =>
+            previous.discovery.skipped.includes(question.key) ||
+            !question.options.some((option) => option.value === previous.discovery.answers[question.key]),
+          )
+          return {
+            ...previous,
+            discovery: {
+              ...previous.discovery,
+              completed: false,
+              currentStep: Math.max(firstMissing, 0),
+            },
+          }
+        }
         return previous
       }
 

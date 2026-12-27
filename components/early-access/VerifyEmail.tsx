@@ -83,18 +83,18 @@ export function VerifyEmail() {
             </>
           ) : (
             <>
-              One step from
+              Confirm your
               <br />
-              <span className="text-lime">30 days free.</span>
+              <span className="text-lime">email.</span>
             </>
           )
         }
         description={
           waitlist
             ? verified
-              ? 'Your demo email is confirmed and your future 30-day entitlement is saved.'
-              : 'Confirm your email address to claim and save your future 30-day entitlement.'
-            : 'Unlock your 30 days first to create a verification step.'
+              ? 'Your demo email is confirmed. View your waiting-list place and progress towards 30 days free.'
+              : 'Confirm your email address to finish joining the waiting list. Your 30-day reward requires both completion steps.'
+            : 'Join the waiting list first to create a verification step.'
         }
       >
         {waitlist ? (
@@ -116,12 +116,12 @@ export function VerifyEmail() {
                 Nothing to verify yet.
               </h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
-                Unlock your 30 days first. This screen will then show the email
+                Join the waiting list first. This screen will then show the email
                 address and a clearly labelled verification simulation.
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 <ButtonLink href="/early-access">
-                  Unlock my 30 days
+                  Join the waiting list
                   <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
                 </ButtonLink>
                 <ButtonLink href="/" variant="secondary">
@@ -139,12 +139,12 @@ export function VerifyEmail() {
               </h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
                 {waitlist.email} is marked as verified in this demonstration.
-                Your future 30-day entitlement is saved. Continue to see your
-                confirmation and optional next steps.
+                Continue to see your waiting-list confirmation and the two
+                steps needed to unlock your future 30-day experience.
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 <ButtonLink href="/welcome">
-                  Continue to my 30 days
+                  Continue to my next steps
                   <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
                 </ButtonLink>
                 <button
@@ -177,7 +177,8 @@ export function VerifyEmail() {
                 and a{' '}
                 <strong className="text-white">one-time verification link</strong>{' '}
                 to this address. Opening the link or entering the code would
-                confirm your email and save your 30-day entitlement.
+                confirm your email. Your future 30-day entitlement is saved
+                only after your performance profile and all five questions are complete.
               </p>
 
               <div className="mt-6 rounded-2xl border border-line bg-ink p-4 sm:p-5">
@@ -272,7 +273,7 @@ export function VerifyEmail() {
                 className="inline-flex items-center gap-2 text-xs font-semibold text-muted transition hover:text-white"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
-                Back to 30-day registration
+                Back to the waiting list
               </Link>
           </div>
         </div>

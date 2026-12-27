@@ -56,7 +56,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     heading: '6. Training Profile research and price ranges',
     paragraphs: [
       'The Training Profile is both a personalisation step and optional market research. You can skip individual questions or all five questions, and your answers also help SMACKGYM improve its product.',
-      'Completing or skipping questions does not require positive feedback, and skipping does not remove eligibility for the 30-day experience. Pricing answers are never used to determine training recommendations or eligibility.',
+      'Joining the waiting list does not require a profile or questionnaire. To unlock the 30-day experience, complete the Performance Check and choose an answer for all five Training Profile questions. Skipped questions must be answered before the reward unlocks. Written details are optional. Any listed answer counts, including “Prefer not to say”; spending and price choices never affect eligibility, and positive feedback is never required.',
       'Spending and willingness-to-pay ranges are used only to understand current costs and affordability in aggregate. Research amounts are shown in USD for this demonstration, with future localisation planned by country and currency. They are not confirmed SMACKGYM prices, offers, quotes or purchase commitments.',
       'No final pricing, billing term, commission rate or subscription plan has been approved.',
     ],

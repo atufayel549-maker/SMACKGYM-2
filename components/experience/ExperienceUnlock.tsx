@@ -1,13 +1,16 @@
 'use client'
 
+import { useState } from 'react'
+import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { PageIntro } from '@/components/PageIntro'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { Button, ButtonLink, buttonClasses } from '@/components/ui/Button'
 import { CombinedRewardCard } from '@/components/experience/CombinedRewardCard'
 import { useDemo } from '@/context/DemoProvider'
 import { hasCompletedDiscovery } from '@/lib/discovery'
 
 export function ExperienceUnlock() {
+  const [copyStatus, setCopyStatus] = useState('')
   const { state, openDiscovery } = useDemo()
   const profileComplete = Boolean(state.assessment.completedAt)
   const questionsComplete = hasCompletedDiscovery(state.discovery)
@@ -52,13 +55,12 @@ export function ExperienceUnlock() {
                   </div>
                   <h2 className="mt-5 text-xl font-bold text-white">{step.title}</h2>
                   <p className="mb-6 mt-3 flex-1 text-sm leading-6 text-muted">{step.description}</p>
-                  <div onClick={() => {
-                    if (index === 1 && state.discovery.completed && !questionsComplete) openDiscovery(true)
-                  }}>
-                    <ButtonLink href={step.href} variant="secondary" className="w-full">
-                      {step.cta}<ArrowRight size={16} aria-hidden="true" />
-                    </ButtonLink>
-                  </div>
+                  <Link href={step.href} className={buttonClasses('secondary', 'default', 'w-full')}
+                    onClick={() => {
+                      if (index === 1 && !questionsComplete) openDiscovery(false)
+                    }}>
+                    {step.cta}<ArrowRight size={16} aria-hidden="true" />
+                  </Link>
                 </li>
               ))}
             </ol>
@@ -77,6 +79,19 @@ export function ExperienceUnlock() {
           <div className="text-center">
             <p className="mb-4 text-sm text-muted">Just want launch updates? No profile or questions needed.</p>
             <ButtonLink href="/early-access" variant="secondary">Join the waiting list</ButtonLink>
+          </div>
+          <div className="rounded-2xl border border-line bg-surface p-6 text-center">
+            <h2 className="font-bold text-white">Share the two-step link</h2>
+            <p className="mb-4 mt-2 text-sm leading-6 text-muted">Send this page to someone so they can build their profile and answer the five questions.</p>
+            <Button variant="secondary" onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(new URL('/30-days', window.location.origin).href)
+                setCopyStatus('Link copied. Each visitor completes their own two steps.')
+              } catch {
+                setCopyStatus('Copy this page’s address from your browser to share the link.')
+              }
+            }}>Copy completion link</Button>
+            <p role="status" className="mt-3 text-xs text-muted">{copyStatus}</p>
           </div>
         </div>
       </section>

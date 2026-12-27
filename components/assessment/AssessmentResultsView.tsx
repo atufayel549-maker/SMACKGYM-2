@@ -23,6 +23,7 @@ import {
   scoreAssessment,
 } from '@/lib/assessment'
 import { cn } from '@/lib/cn'
+import { hasCompletedDiscovery } from '@/lib/discovery'
 
 const SCORE_BANDS = [
   { range: '0–19', label: 'Starting foundations' },
@@ -37,7 +38,7 @@ export function AssessmentResultsView() {
   const { state, prepareAssessmentRetake, setAssessmentStep } = useDemo()
   const answers = state.assessment.answers
   const result = scoreAssessment(answers)
-  const profileComplete = state.discovery.completed
+  const profileComplete = Boolean(state.assessment.completedAt) && hasCompletedDiscovery(state.discovery)
   const verifiedWaitlist = state.waitlist?.verificationStatus === 'verified'
   const claimHref = verifiedWaitlist
     ? '/welcome'
@@ -254,7 +255,7 @@ export function AssessmentResultsView() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <ButtonLink
-                  href={profileComplete ? claimHref : '/customer-discovery'}
+                  href={profileComplete ? claimHref : '/30-days'}
                 >
                   {profileComplete
                     ? verifiedWaitlist
@@ -301,8 +302,8 @@ export function AssessmentResultsView() {
                   eligibility.
                 </p>
               </div>
-              <ButtonLink href="/customer-discovery" className="w-full lg:w-auto">
-                Build my Training Profile
+              <ButtonLink href="/30-days" className="w-full lg:w-auto">
+                Complete my two steps
                 <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
               </ButtonLink>
             </div>
@@ -391,7 +392,7 @@ export function AssessmentResultsView() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <ButtonLink
-                href={profileComplete ? claimHref : '/customer-discovery'}
+                href={profileComplete ? claimHref : '/30-days'}
               >
                 {profileComplete
                   ? verifiedWaitlist

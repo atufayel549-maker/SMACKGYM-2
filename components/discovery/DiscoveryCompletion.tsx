@@ -3,12 +3,13 @@
 import { RotateCcw } from 'lucide-react'
 import { DiscoveryCompletionCard } from '@/components/discovery/DiscoveryCompletionCard'
 import { useDemo } from '@/context/DemoProvider'
+import { hasCompletedDiscovery } from '@/lib/discovery'
 
 export function DiscoveryCompletion() {
   const { state, openDiscovery } = useDemo()
   const submissions = state.discovery.history.length
   const bothComplete =
-    Boolean(state.assessment.completedAt) && state.discovery.completed
+    Boolean(state.assessment.completedAt) && hasCompletedDiscovery(state.discovery)
 
   return (
     <section className="relative overflow-hidden">

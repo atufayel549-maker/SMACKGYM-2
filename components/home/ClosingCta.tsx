@@ -13,9 +13,9 @@ export function ClosingCta() {
       <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
         <p className="eyebrow">09 / Join the waiting list</p>
         <h2 className="display-title mx-auto mt-5 max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl">
-          30 days.
+          Be first.
           <br />
-          <span className="text-lime">Completely free.</span>
+          <span className="text-lime">Join the list.</span>
         </h2>
         <div className="mx-auto mt-6 max-w-2xl space-y-3 text-base leading-7 text-muted sm:text-lg">
           <p>
@@ -23,8 +23,8 @@ export function ClosingCta() {
             built around your goals.
           </p>
           <p>
-            Complete your Performance Check and Training Profile to unlock your
-            free 30-day SMACKGYM experience when the app becomes available.
+            Join with your email. No profile or questions are needed for the
+            waiting list. Want 30 days free? Use the separate two-step link below.
           </p>
         </div>
 

@@ -10,6 +10,7 @@ import { Brand } from '@/components/Brand'
 import { ButtonLink } from '@/components/ui/Button'
 
 const EXPLORE_LINKS = [
+  { label: '30 Days Free', href: '/30-days' },
   { label: 'Performance Check', href: '/assessment' },
   { label: 'Training Profile', href: '/customer-discovery' },
   { label: 'For Coaches', href: '/coaches' },
