@@ -129,7 +129,7 @@ export function HomeEarlyAccessForm() {
           </div>
           <Button
             type="submit"
-            aria-label="Unlock my 30 days"
+            aria-label="Join the waiting list"
             disabled={submitting}
             className="shrink-0 sm:px-7"
           >
@@ -140,7 +140,7 @@ export function HomeEarlyAccessForm() {
               </>
             ) : (
               <>
-                Unlock my 30 days
+                Join the waiting list
                 <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
               </>
             )}

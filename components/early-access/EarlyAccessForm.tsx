@@ -71,7 +71,7 @@ export function EarlyAccessForm() {
     let invalid = false
 
     if (!cleanEmail) {
-      setEmailError('Enter your email address to unlock your 30 days.')
+      setEmailError('Enter your email address to join the waiting list.')
       invalid = true
     } else if (!EMAIL_PATTERN.test(cleanEmail)) {
       setEmailError(
@@ -119,7 +119,7 @@ export function EarlyAccessForm() {
       />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-20 lg:px-10">
         <div>
-          <p className="eyebrow">30-day experience</p>
+          <p className="eyebrow">Join the waiting list</p>
           <h1 className="display-title mt-5 max-w-xl text-[clamp(3.6rem,7vw,6.2rem)] text-white">
             30 days.
             <br />
@@ -194,9 +194,9 @@ export function EarlyAccessForm() {
 
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="eyebrow">Save your 30-day entitlement</p>
+              <p className="eyebrow">Early access</p>
               <h2 className="mt-3 text-2xl font-bold text-white">
-                Claim and save your 30 days.
+                Join the waiting list.
               </h2>
             </div>
             <span className="shrink-0 rounded-full border border-line bg-ink px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-muted">
@@ -349,11 +349,11 @@ export function EarlyAccessForm() {
               {submitting ? (
                 <>
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" />
-                  Saving your 30 days
+                  Joining the waiting list
                 </>
               ) : (
                 <>
-                  Unlock my 30 days
+                  Join the waiting list
                   <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
                 </>
               )}

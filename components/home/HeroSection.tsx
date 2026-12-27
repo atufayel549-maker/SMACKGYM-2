@@ -53,7 +53,7 @@ export function HeroSection() {
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ButtonLink href="/#early-access" className="sm:w-auto">
-              Unlock my 30 days
+              Join the waiting list
               <ArrowRight size={16} strokeWidth={2.7} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/assessment" variant="secondary">

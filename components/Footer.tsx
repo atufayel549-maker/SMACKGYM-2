@@ -7,6 +7,7 @@ import {
   SiYoutube,
 } from '@icons-pack/react-simple-icons'
 import { Brand } from '@/components/Brand'
+import { ButtonLink } from '@/components/ui/Button'
 
 const EXPLORE_LINKS = [
   { label: 'Performance Check', href: '/assessment' },
@@ -36,6 +37,10 @@ export function Footer() {
             <p className="mt-5 font-display text-2xl uppercase leading-none text-white">
               Know what to do <span className="text-lime">next.</span>
             </p>
+            <ButtonLink href="/early-access" className="mt-6">
+              Join the waiting list
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </ButtonLink>
             <div className="mt-6 flex items-center gap-2.5">
               {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                 <a
@@ -108,7 +113,7 @@ export function Footer() {
                   href="/early-access"
                   className="text-sm text-muted transition hover:text-white"
                 >
-                  Get 30 days free
+                  Join the waiting list
                 </Link>
               </li>
             </ul>
