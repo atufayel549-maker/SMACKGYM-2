@@ -66,6 +66,7 @@ import {
   DISCOVERY_KEYS,
   createDiscoverySnapshot,
   getDiscoveryDetailKey,
+  hasCompletedDiscovery,
   type DiscoveryAnswerKey,
   type DiscoveryKey,
 } from '@/lib/discovery'
@@ -169,7 +170,7 @@ function ensureExperienceEntitlement(
   if (
     state.experience.entitlement ||
     !state.assessment.completedAt ||
-    !state.discovery.completed
+    !hasCompletedDiscovery(state.discovery)
   ) {
     return state
   }

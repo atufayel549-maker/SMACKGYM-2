@@ -261,6 +261,17 @@ export function getDiscoveryQuestions(
 
 export const DISCOVERY_QUESTIONS: DiscoveryQuestion[] = getDiscoveryQuestions()
 
+export function hasCompletedDiscovery(discovery: {
+  completed: boolean
+  answers: DiscoveryAnswers
+  skipped: DiscoveryKey[]
+}): boolean {
+  return discovery.completed && DISCOVERY_QUESTIONS.every((question) =>
+    !discovery.skipped.includes(question.key) &&
+    question.options.some((option) => option.value === discovery.answers[question.key]),
+  )
+}
+
 export function getDiscoveryDetailKey(
   key: DiscoveryKey,
 ): DiscoveryTextKey | null {
