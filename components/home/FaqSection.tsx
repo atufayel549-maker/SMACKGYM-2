@@ -56,7 +56,7 @@ export function FaqSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-10">
         <div>
-          <p className="eyebrow">10 / FAQ</p>
+          <p className="eyebrow">12 / FAQ</p>
           <h2 className="display-title mt-5 text-5xl text-white sm:text-6xl">
             The details.
             <br />

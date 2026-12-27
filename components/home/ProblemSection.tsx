@@ -18,7 +18,7 @@ export function ProblemSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
-            <p className="eyebrow">04 / Problem &amp; solution</p>
+            <p className="eyebrow">09 / Problem &amp; solution</p>
             <h2 className="display-title mt-5 max-w-2xl text-5xl text-white sm:text-6xl lg:text-7xl">
               Stop guessing.
               <br />

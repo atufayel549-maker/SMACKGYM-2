@@ -1,56 +1,80 @@
-const STEPS = [
-  { number: '01', text: 'Tell us about yourself.' },
-  { number: '02', text: 'Get your personal plan.' },
-  { number: '03', text: 'Train and track your progress.' },
-  { number: '04', text: 'Know what to do next.' },
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { cn } from '@/lib/cn'
+import { CinematicImage } from './CinematicImage'
+import { IntelligenceVisual } from './IntelligenceVisual'
+import { homeVisuals } from './home-visuals'
+
+const STAGES = [
+  { title: 'Understand', text: 'Every athlete is different.', image: homeVisuals.biomechanics ?? homeVisuals.coaching },
+  { title: 'Prescribe', text: 'Every session has a purpose.', image: homeVisuals.explosiveStrength ?? homeVisuals.strength },
+  { title: 'Monitor', text: 'Measure what matters.', image: homeVisuals.performanceTesting },
+  { title: 'Adapt', text: 'Your progress shapes your training.', image: homeVisuals.acceleration ?? homeVisuals.movement },
 ]
 
 export function PersonalisationSection() {
+  const stagesRef = useRef<HTMLOListElement>(null)
+  const [activeStage, setActiveStage] = useState(0)
+
+  useEffect(() => {
+    const root = stagesRef.current
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!root || motion.matches || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActiveStage(Number((entry.target as HTMLElement).dataset.stage))
+      }
+    }, { rootMargin: '-25% 0px -35% 0px', threshold: 0 })
+    root.querySelectorAll('[data-stage]').forEach((node) => observer.observe(node))
+    const onMotionChange = () => {
+      if (motion.matches) {
+        observer.disconnect()
+        setActiveStage(0)
+      }
+    }
+    motion.addEventListener('change', onMotionChange)
+    return () => {
+      observer.disconnect()
+      motion.removeEventListener('change', onMotionChange)
+    }
+  }, [])
+
   return (
     <section
       id="personalisation"
-      className="relative scroll-mt-[72px] overflow-hidden border-b border-line py-20 sm:py-28 lg:py-32"
+      aria-labelledby="intelligence-title"
+      className="scroll-mt-[72px] bg-ink py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-20 lg:px-10">
-        <div>
-          <p className="eyebrow">05 / Personalisation</p>
-          <h2 className="display-title mt-5 max-w-2xl text-5xl text-white sm:text-6xl lg:text-7xl">
-            Your goal.
-            <br />
-            Your plan.
-            <br />
-            <span className="text-lime">Your next step.</span>
-          </h2>
-          <div className="mt-6 max-w-xl space-y-3 text-base leading-7 text-muted sm:text-lg">
-            <p>Everyone is different. Your training should be too.</p>
-            <p>
-              SMACKGYM is being built to understand your needs and adapt your
-              training as you progress.
-            </p>
-          </div>
-          <p className="mt-10 font-display text-3xl uppercase leading-none text-lime sm:text-4xl">
-            Built around you.
-          </p>
-        </div>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <p className="eyebrow">05 / SMACK Intelligence</p>
+        <h2 id="intelligence-title" className="display-title mt-5 max-w-4xl text-[clamp(2.7rem,6.7vw,6.1rem)] text-white">
+          Built on science.<br />Designed around you.
+        </h2>
+        <p className="mt-6 max-w-xl text-sm leading-6 text-muted">Product preview. Personalised analysis and adaptive coaching are in development.</p>
 
-        <ol className="border-y border-line">
-          {STEPS.map((step) => (
-            <li
-              key={step.number}
-              className="grid grid-cols-[auto_auto_1fr] items-start gap-3 border-b border-line py-6 last:border-b-0 sm:gap-5 sm:py-7"
-            >
-              <span className="font-mono text-xs font-bold tracking-[0.14em] text-lime sm:text-sm">
-                {step.number}
-              </span>
-              <span aria-hidden="true" className="text-line">
-                —
-              </span>
-              <h3 className="font-display text-2xl uppercase leading-[0.98] text-white sm:text-3xl lg:text-4xl">
-                {step.text}
-              </h3>
-            </li>
-          ))}
-        </ol>
+        <div className="relative mt-14 grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <div className="lg:sticky lg:top-24 motion-reduce:lg:static">
+            <IntelligenceVisual activeStage={activeStage} />
+          </div>
+          <ol ref={stagesRef} className="min-w-0">
+            {STAGES.map((stage, index) => (
+              <li key={stage.title} data-stage={index} className="py-7 first:pt-0 last:pb-0 lg:flex lg:min-h-[48vh] lg:flex-col lg:justify-center lg:py-10">
+                <div className={cn('border-l pl-5 transition-colors duration-700 motion-reduce:border-lime motion-reduce:transition-none', index === activeStage ? 'border-lime' : 'border-line')}>
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-lime">0{index + 1} — {stage.title}</p>
+                  <h3 className="mt-4 max-w-sm font-display text-3xl uppercase leading-tight text-white sm:text-4xl">{stage.text}</h3>
+                </div>
+                {stage.image && (
+                  <div className="relative mt-7 aspect-[16/10] overflow-hidden bg-surface">
+                    <CinematicImage image={stage.image} sizes="(max-width: 1024px) 90vw, 35vw" fit={index === 3 ? 'contain' : 'cover'} />
+                    <div aria-hidden="true" className="absolute inset-0 bg-ink/15" />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="mt-20 max-w-3xl font-display text-3xl uppercase leading-tight text-white sm:text-4xl lg:mt-28 lg:text-5xl">Your training. Your response.<br /><span className="text-lime">Your next step.</span></p>
       </div>
     </section>
   )

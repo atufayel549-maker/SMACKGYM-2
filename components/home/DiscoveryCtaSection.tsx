@@ -34,7 +34,7 @@ export function DiscoveryCtaSection() {
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:px-10">
         <div>
-          <p className="eyebrow">03 / Training Profile</p>
+          <p className="eyebrow">08 / Training Profile</p>
           <h2 className="display-title mt-5 max-w-3xl text-5xl text-white sm:text-6xl lg:text-7xl">
             Let&apos;s understand
             <br />

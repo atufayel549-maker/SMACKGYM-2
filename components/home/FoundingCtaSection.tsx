@@ -28,7 +28,7 @@ export function FoundingCtaSection() {
 
           <div className="relative flex min-h-[620px] items-center p-7 sm:p-12 lg:p-16">
             <div className="max-w-2xl">
-              <p className="eyebrow">08 / Founding Athlete Programme</p>
+              <p className="eyebrow">10 / Founding Athlete Programme</p>
               <h2 className="display-title mt-5 text-[clamp(3.3rem,7vw,6rem)] text-white">
                 200 athletes.
                 <br />

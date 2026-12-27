@@ -11,7 +11,7 @@ export function ClosingCta() {
         className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/[0.07] blur-3xl"
       />
       <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
-        <p className="eyebrow">09 / Join the waiting list</p>
+        <p className="eyebrow">11 / Join the waiting list</p>
         <h2 className="display-title mx-auto mt-5 max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl">
           Be first.
           <br />
