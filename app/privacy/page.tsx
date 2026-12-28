@@ -110,12 +110,27 @@ const PRIVACY_SECTIONS: LegalSection[] = [
 
 export default function PrivacyPage() {
   return (
-    <LegalPage
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Privacy Information for the Pre-Launch Demo — SMACKGYM",
+            description:
+              "Draft notice explaining how the SMACKGYM pre-launch demonstration handles information and what is planned for a future live service.",
+            url: "/",
+          }),
+        }}
+      />
+      <LegalPage
       eyebrow="Privacy information"
       title="Privacy information"
       description="How this pre-launch demonstration handles information today, and the areas that will be finalised before SMACKGYM collects real customer data."
       lastUpdated="December 2026"
       sections={PRIVACY_SECTIONS}
-    />
+      />
+    </>
   )
 }

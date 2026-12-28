@@ -13,5 +13,21 @@ export const metadata: Metadata = {
 }
 
 export default function PartnerConfirmationPage() {
-  return <PartnerEnquiryConfirmation />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Organisation Enquiry Status — SMACKGYM",
+            description:
+              "Status and summary of a simulated organisation partnership enquiry.",
+          }),
+        }}
+      />
+      <PartnerEnquiryConfirmation />
+    </>
+  )
 }
