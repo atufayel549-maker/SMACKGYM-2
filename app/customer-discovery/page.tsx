@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function CustomerDiscoveryPage() {
-  return <CustomerDiscovery />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Your Training Profile — SMACKGYM",
+            description:
+              "Answer 5 short questions about your training. Complete both steps to unlock 30 days of free access.",
+            url: "/",
+          }),
+        }}
+      />
+      <CustomerDiscovery />
+    </>
+  )
 }
