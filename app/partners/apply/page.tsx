@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function PartnerApplyPage() {
-  return <PartnerEnquiryForm />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Organisation Partnership Enquiry — SMACKGYM",
+            description:
+              "Submit an organisation partnership enquiry for SMACKGYM to review.",
+            url: "/",
+          }),
+        }}
+      />
+      <PartnerEnquiryForm />
+    </>
+  )
 }
