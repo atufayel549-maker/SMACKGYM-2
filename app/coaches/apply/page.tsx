@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function CoachApplyPage() {
-  return <CoachApplicationForm />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Apply as a Founding Coach — SMACKGYM",
+            description:
+              "Apply to become a SMACKGYM Founding Coach and share your coaching background and qualifications for review.",
+            url: "/",
+          }),
+        }}
+      />
+      <CoachApplicationForm />
+    </>
+  )
 }
