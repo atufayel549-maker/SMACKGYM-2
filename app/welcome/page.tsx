@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function WelcomePage() {
-  return <WelcomeClient />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Waiting List Next Steps — SMACKGYM",
+            description:
+              "Waiting-list confirmation and five questions to qualify for a future 30-day SMACKGYM experience.",
+            url: "/",
+          }),
+        }}
+      />
+      <WelcomeClient />
+    </>
+  )
 }
