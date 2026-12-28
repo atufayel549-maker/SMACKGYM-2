@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function PartnersPage() {
-  return <PartnersLanding />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "SMACKGYM for Organisations",
+            description:
+              "Planned athlete performance tools and a Founding Partner Programme for sports organisations.",
+            url: "/",
+          }),
+        }}
+      />
+      <PartnersLanding />
+    </>
+  )
 }
