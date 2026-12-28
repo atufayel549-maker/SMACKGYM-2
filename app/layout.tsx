@@ -31,6 +31,9 @@ const __3EDIT_SEO_SCHEMA__ = "{\"@context\":\"https://schema.org\",\"@type\":\"W
 
 export const metadata: Metadata = {
   verification: { google: "wHEpzW2IsC17PkROxUXT0KUyvtTRIPNwcT7v_YPsycU" },
+  icons: {
+    icon: "/images/3edit-managed/smackgym-icon.png",
+  },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
   ),
