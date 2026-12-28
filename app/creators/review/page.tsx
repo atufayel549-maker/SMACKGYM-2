@@ -10,5 +10,22 @@ export const metadata: Metadata = {
   description: "An internal page for authorised administrators to record creator application review progress. Sign in to check access and view the review queue.", title: { absolute: "Creator Application Review — SMACKGYM" }, robots: { index: false, follow: false } }
 
 export default function CreatorReviewPage() {
-  return <CreatorReview />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Creator Application Review — SMACKGYM",
+            description:
+              "Internal page for authorised administrators to record creator application review progress.",
+            url: "/",
+          }),
+        }}
+      />
+      <CreatorReview />
+    </>
+  )
 }
