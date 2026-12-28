@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function AssessmentResultsPage() {
-  return <AssessmentResultsView />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Your Performance Score & Training Habits",
+            description:
+              "View self-reported training habits scores, dimension results and recommendations after completing the free assessment.",
+            url: "/",
+          }),
+        }}
+      />
+      <AssessmentResultsView />
+    </>
+  )
 }
