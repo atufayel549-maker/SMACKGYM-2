@@ -16,6 +16,19 @@ export const metadata: Metadata = {
 export default function AssessmentPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "SMACKGYM Training Habits Assessment",
+            description:
+              "A free self-reported assessment of recent training habits with a Personal Performance Report.",
+            url: "/",
+          }),
+        }}
+      />
       <PageIntro
         eyebrow="Performance Check"
         title={
