@@ -2,9 +2,14 @@ import type { Metadata } from 'next'
 import { LegalPage, type LegalSection } from '@/components/LegalPage'
 
 export const metadata: Metadata = {
-  title: 'Terms of Use',
+  openGraph: {
+    title: "How the SMACKGYM Pre-Launch Demo Works",
+    description: "Exploring SMACKGYM? Read the draft terms for its demo assessments, planned 30-day access and coach or organisation applications.",
+  },
+  keywords: "smackgym terms of use, pre-launch demo terms, performance check terms, 30-day experience, coach applications",
+  title: { absolute: "Pre-Launch Terms of Use — SMACKGYM" },
   description:
-    'Draft terms for the SMACKGYM pre-launch demonstration, Performance Check, Training Profile, 30-day experience and professional application journeys.',
+    "Read SMACKGYM’s draft terms for its pre-launch demo, including the Performance Check, 30-day experience and application journeys.",
 }
 
 const TERMS_SECTIONS: LegalSection[] = [

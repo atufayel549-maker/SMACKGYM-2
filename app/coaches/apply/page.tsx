@@ -2,9 +2,14 @@ import type { Metadata } from 'next'
 import { CoachApplicationForm } from '@/components/coaches/CoachApplicationForm'
 
 export const metadata: Metadata = {
-  title: 'Founding Coach Application',
+  openGraph: {
+    title: "Bring Your Coaching Expertise to SMACKGYM",
+    description: "Interested in shaping SMACKGYM? Apply as a Founding Coach and tell the team about your experience, qualifications and coaching business.",
+  },
+  keywords: "founding coach application, smackgym coaches, coaching qualifications, coaching business, coaching technology",
+  title: { absolute: "Apply as a Founding Coach — SMACKGYM" },
   description:
-    'Apply to the SMACKGYM Founding Coach Programme. Share your coaching background, qualifications, programme interests and technology testing interest for review.',
+    "Apply as a SMACKGYM Founding Coach. Share your coaching background, qualifications and interest in testing planned technology for team review.",
 }
 
 export default function CoachApplyPage() {

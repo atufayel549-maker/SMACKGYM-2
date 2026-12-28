@@ -2,9 +2,14 @@ import type { Metadata } from 'next'
 import { CoachesLanding } from '@/components/coaches/CoachesLanding'
 
 export const metadata: Metadata = {
-  title: 'For Coaches',
+  openGraph: {
+    title: "Help Shape the Future of Coaching with SMACKGYM",
+    description: "Your methods, your programmes. Explore the platform SMACKGYM is building for coaches and apply to become a Founding Coach.",
+  },
+  keywords: "founding coach programme, coaching platform, training programmes, personal trainers, sports performance coaches",
+  title: { absolute: "Founding Coach Programme & Planned Platform — SMACKGYM" },
   description:
-    'SMACKGYM for Coaches: create training programmes, reach new customers and build your coaching business with planned marketplace technology. Apply to the Founding Coach Programme.',
+    "Explore SMACKGYM's planned platform for coaches to create, publish and sell training programmes. Apply to the Founding Coach Programme.",
 }
 
 export default function CoachesPage() {

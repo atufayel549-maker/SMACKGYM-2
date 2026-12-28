@@ -2,9 +2,14 @@ import type { Metadata } from 'next'
 import { PartnerEnquiryForm } from '@/components/partners/PartnerEnquiryForm'
 
 export const metadata: Metadata = {
-  title: 'Organisation Partnership Enquiry',
+  openGraph: {
+    title: "Explore an Organisation Partnership with SMACKGYM",
+    description: "Interested in working with SMACKGYM? Share your organisation’s challenges and interests to start a conversation about potential opportunities.",
+  },
+  keywords: "organisation partnership enquiry, smackgym partners, athlete programmes, pilot discussion",
+  title: { absolute: "Organisation Partnership Enquiry — SMACKGYM" },
   description:
-    'Submit a SMACKGYM organisation partnership enquiry. Tell us about your athletes, coaches, existing systems, challenges and interest in a future pilot programme.',
+    "Tell SMACKGYM about your organisation, athletes, current setup and partnership interests. Submit an enquiry for our team to review.",
 }
 
 export default function PartnerApplyPage() {

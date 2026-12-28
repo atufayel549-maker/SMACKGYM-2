@@ -1,7 +1,12 @@
 import type { Metadata } from 'next'
 import { LegalPage } from '@/components/LegalPage'
 
-export const metadata: Metadata = { title: 'Creator Application Privacy', description: 'How information in a SMACKGYM creator programme application is handled.' }
+export const metadata: Metadata = {
+  openGraph: {
+    title: "Before You Apply: Creator Application Privacy",
+    description: "Applying to the founding programme? See how your details are submitted and reviewed, and what privacy information is still being finalised.",
+  },
+  keywords: "creator application privacy, partnership application, applicant data, human review, pre-launch privacy", title: { absolute: "Creator Application Privacy — SMACKGYM" }, description: "See what SMACKGYM collects from creator applicants, how submissions are reviewed, and what remains to be finalised before launch. Read the privacy notice."}
 
 export default function CreatorPrivacyPage() {
   return <LegalPage eyebrow="Creator programme" title="Application privacy" description="Information for adults applying to the founding Creator & Partner Programme." lastUpdated="December 2026" sections={[

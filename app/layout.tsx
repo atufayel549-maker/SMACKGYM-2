@@ -26,7 +26,15 @@ const inter = localFont({
   adjustFontFallback: 'Arial',
 })
 
+// __3EDIT_SEO_SCHEMA__
+const __3EDIT_SEO_SCHEMA__ = "{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"SMACKGYM\",\"description\":\"SMACKGYM is your personal fitness and sports performance coach, bringing personalised training, nutrition, recovery and progress into one connected coaching experience for individuals, athletes, coaches and sports organisations.\",\"sameAs\":[\"https://www.instagram.com/smackgym/\",\"https://www.facebook.com/smackgym/\",\"https://www.tiktok.com/@smackgym?lang=en\",\"https://www.youtube.com/@SMACKGYM\"]}"
+
 export const metadata: Metadata = {
+  verification: { google: "wHEpzW2IsC17PkROxUXT0KUyvtTRIPNwcT7v_YPsycU" },
+  icons: {
+    icon: "/images/3edit-managed/chatgpt-image-27-sept-2026-18-37-00-8b5b503644f12b66e74e.png",
+    shortcut: "/images/3edit-managed/chatgpt-image-27-sept-2026-18-37-00-8b5b503644f12b66e74e.png",
+  },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
   ),
@@ -35,7 +43,7 @@ export const metadata: Metadata = {
     template: '%s | SMACKGYM',
   },
   description:
-    'SMACKGYM is your personal fitness and sports performance coach, bringing personalised training, nutrition, recovery and progress into one connected coaching experience for individuals, athletes, coaches and sports organisations.',
+    "SMACKGYM is your personal fitness and sports performance coach.",
   keywords: [
     'SMACKGYM',
     'sports performance',
@@ -52,14 +60,7 @@ export const metadata: Metadata = {
       'Your personal fitness and sports performance coach. Discover your free Personal Performance Report and unlock 30 days of complimentary access when the app becomes available.',
     type: 'website',
     siteName: 'SMACKGYM',
-    images: [
-      {
-        url: '/images/3edit-managed/pexels-tima-miroshnichenko-4d886811abc789482a6e.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Athlete training with intensity in a dark gym',
-      },
-    ],
+    images: [{ url: "/images/3edit-managed/chatgpt-image-27-sept-2026-18-35-25-590a215cd245f8c41640.png", width: 1200, height: 630 }],
   },
 }
 
@@ -75,7 +76,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to main content
           </a>
           <Header />
-          <main id="main-content" className="min-h-screen pt-[72px]">
+          {/* __3EDIT_SEO_SCHEMA__ */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: __3EDIT_SEO_SCHEMA__ }} />
+        <main id="main-content" className="min-h-screen pt-[72px]">
             {children}
           </main>
           <Footer />

@@ -2,9 +2,14 @@ import type { Metadata } from 'next'
 import { ApplicationConfirmation } from '@/components/founding/ApplicationConfirmation'
 
 export const metadata: Metadata = {
-  title: 'Application Received',
+  openGraph: {
+    title: "Your Founding Athlete Application Is Under Review",
+    description: "See your application status and summary. This is a demo record: no real information was sent, and no invitation or membership was granted.",
+  },
+  keywords: "founding athlete application, application confirmation, application status, under review, demo application",
+  title: { absolute: "Founding Athlete Application Status — SMACKGYM" },
   description:
-    'Your SMACKGYM Founding Athlete application is under review. Submission does not guarantee an invitation or a place.',
+    "View your SMACKGYM Founding Athlete application summary and review status. This demo confirmation grants no invitation or place. Explore the programme.",
 }
 
 export default function FoundingAthleteConfirmationPage() {

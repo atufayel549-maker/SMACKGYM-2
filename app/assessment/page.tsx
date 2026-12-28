@@ -3,9 +3,14 @@ import { PageIntro } from '@/components/PageIntro'
 import { AssessmentWizard } from '@/components/assessment/AssessmentWizard'
 
 export const metadata: Metadata = {
-  title: 'Performance Check',
+  openGraph: {
+    title: "Discover Where Your Training Stands",
+    description: "How have you trained over the past four weeks? Answer a few questions and get your free Personal Performance Report. No email required.",
+  },
+  keywords: "training habits assessment, performance check, personal performance report, training self-assessment",
+  title: { absolute: "Free Training Habits Assessment — SMACKGYM" },
   description:
-    'Complete the free SMACKGYM Performance Check to understand your training habits and receive your Personal Performance Report across six performance dimensions.',
+    "Review your training habits with six context questions and 12 questions about the past four weeks. Get your free Personal Performance Report.",
 }
 
 export default function AssessmentPage() {

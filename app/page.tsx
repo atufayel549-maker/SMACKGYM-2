@@ -13,9 +13,14 @@ import { ScoreCtaSection } from '@/components/home/ScoreCtaSection'
 import { ScienceSection } from '@/components/home/ScienceSection'
 
 export const metadata: Metadata = {
-  title: 'Know What to Do Next',
+  openGraph: {
+    title: "Know What to Do Next with SMACKGYM",
+    description: "Training, nutrition and recovery guidance built around you is on the way. Check your training habits for free and join the waiting list.",
+  },
+  keywords: "personalised training, sports performance, performance score, training habits, nutrition guidance, recovery guidance",
+  title: { absolute: "Personalised Training & Performance Coaching — SMACKGYM" },
   description:
-    'SMACKGYM is your personal fitness and sports performance coach. Discover where you stand with a free Performance Check, build your Training Profile and unlock 30 days free when the app becomes available.',
+    "Get an instant, free Performance Score based on your training habits. Discover SMACKGYM's personalised coaching in development and join the waiting list.",
 }
 
 export default function HomePage() {

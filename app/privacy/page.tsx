@@ -2,9 +2,14 @@ import type { Metadata } from 'next'
 import { LegalPage, type LegalSection } from '@/components/LegalPage'
 
 export const metadata: Metadata = {
-  title: 'Privacy Information',
+  openGraph: {
+    title: "How SMACKGYM Handles Your Demo Information",
+    description: "Using the SMACKGYM pre-launch demo? See what happens to your answers now and what privacy practices are planned for the live service.",
+  },
+  keywords: "smackgym privacy, pre-launch demo data, draft privacy notice, fitness app data, privacy choices",
+  title: { absolute: "Privacy Information for the Pre-Launch Demo — SMACKGYM" },
   description:
-    'Draft privacy information for the SMACKGYM pre-launch website and demonstration.',
+    "Learn how the SMACKGYM pre-launch demo handles information, what a future live service may collect, and your choices. Read the draft privacy notice.",
 }
 
 const PRIVACY_SECTIONS: LegalSection[] = [
