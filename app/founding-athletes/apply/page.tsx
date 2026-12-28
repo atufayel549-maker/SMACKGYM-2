@@ -14,5 +14,22 @@ export const metadata: Metadata = {
 }
 
 export default function FoundingAthleteApplyPage() {
-  return <FoundingApplication />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Founding Athlete Application — SMACKGYM",
+            description:
+              "Application for verified early-access athletes to be reviewed for the proposed 28-day pilot.",
+            url: "/",
+          }),
+        }}
+      />
+      <FoundingApplication />
+    </>
+  )
 }
