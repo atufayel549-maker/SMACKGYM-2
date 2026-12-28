@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function EarlyAccessPage() {
-  return <EarlyAccessForm />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "SMACKGYM Early Access Waiting List Preview",
+            description:
+              "Preview the SMACKGYM waiting list form for email and age confirmation. Details are not saved or sent.",
+            url: "/",
+          }),
+        }}
+      />
+      <EarlyAccessForm />
+    </>
+  )
 }
