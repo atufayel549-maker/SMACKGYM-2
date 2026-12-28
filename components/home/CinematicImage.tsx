@@ -59,7 +59,6 @@ export function CinematicImage({ image, sizes, fit = 'cover', className, zoomOnH
         loading="lazy"
         sizes={sizes}
         className={cn(
-          'saturate-[0.35]',
           fit === 'contain' ? 'object-contain' : 'object-cover',
           zoomOnHover && 'transition-transform duration-1000 motion-safe:group-hover:scale-[1.035] motion-reduce:transition-none',
           className,

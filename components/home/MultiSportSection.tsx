@@ -3,34 +3,25 @@ import { sportVisuals } from './home-visuals'
 
 export function MultiSportSection() {
   return (
-    <section
-      id="sports"
-      aria-labelledby="sports-title"
-      className="scroll-mt-[72px] bg-ink py-20 sm:py-28 lg:py-32"
-    >
+    <section id="sports" aria-labelledby="sports-title" className="scroll-mt-[72px] bg-ink py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <p className="eyebrow">04 / Multi-sport performance</p>
-        <h2 id="sports-title" className="display-title mt-5 max-w-4xl text-[clamp(2.6rem,6.4vw,5.8rem)] text-white">
-          All sports.<br />One performance ecosystem.
-        </h2>
-        <div className="mt-6 flex items-center justify-between gap-6">
-          <p className="text-base leading-7 text-muted sm:text-lg">Your sport. Your goals. Your training.</p>
-          <span aria-hidden="true" className="hidden text-xs uppercase tracking-[0.18em] text-muted sm:block">Scroll to explore →</span>
+        <p className="eyebrow">04 / All sports. One ecosystem.</p>
+        <div className="mt-6 rounded-3xl bg-[#0d100e] p-3 sm:p-6 lg:p-8">
+          <h2 id="sports-title" className="mx-auto max-w-5xl px-2 pb-8 pt-3 text-center text-[clamp(1.8rem,4.5vw,4rem)] font-semibold uppercase leading-[1.1] tracking-tight">
+            All sports. One performance ecosystem.
+          </h2>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9">
+            {sportVisuals.map(({ sport, athlete, aspect, image }) => (
+              <li key={sport} className="group min-w-0">
+                <div className={`relative overflow-hidden rounded-2xl bg-surface ${aspect}`}>
+                  <CinematicImage image={image} sizes="(max-width: 1280px) 46vw, 560px" zoomOnHover />
+                </div>
+                <h3 className="mt-3 text-sm font-semibold uppercase sm:text-lg lg:text-xl">{sport}</h3>
+                {athlete && <p className="mt-1 text-xs text-muted sm:text-base lg:text-lg">{athlete}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-
-      <div role="region" aria-label="Sports gallery — swipe or use arrow keys to explore" tabIndex={0} className="mt-12 overflow-x-auto overscroll-x-contain pb-6 [scroll-padding-inline:1.25rem] motion-safe:scroll-smooth motion-safe:snap-x motion-safe:snap-mandatory sm:[scroll-padding-inline:2rem]">
-        <ul className="flex w-max gap-3 px-5 sm:gap-5 sm:px-8 lg:px-10">
-          {sportVisuals.map(({ sport, image }, index) => (
-            <li key={sport} className="group relative h-[27rem] w-[78vw] max-w-[23rem] shrink-0 snap-start overflow-hidden bg-[#191C1C] sm:h-[33rem] sm:w-[23rem]">
-              {image ? <CinematicImage image={image} sizes="(max-width: 640px) 78vw, 368px" zoomOnHover fit={sport === 'Fitness' ? 'cover' : 'contain'} className={sport === 'Fitness' ? 'object-[65%_center]' : undefined} /> : (
-                <span aria-hidden="true" className="absolute left-6 top-8 font-display text-[10rem] leading-none text-white/[0.035]">0{index + 1}</span>
-              )}
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/95 via-transparent to-ink/10" />
-              <p className="absolute bottom-7 left-6 right-6 font-display text-3xl uppercase tracking-wide text-white">{sport}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: '30 Days Free', href: '/30-days', match: '/30-days' },
   { label: 'For Coaches', href: '/coaches', match: '/coaches' },
   { label: 'For Organisations', href: '/partners', match: '/partners' },
+  { label: 'For Creators', href: '/creators', match: '/creators' },
 ]
 
 export function Header() {
@@ -37,7 +38,7 @@ export function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-4 xl:gap-7 lg:flex"
+          className="hidden items-center gap-5 xl:flex"
         >
           {NAV_LINKS.map((link) => (
             <Link
@@ -60,7 +61,7 @@ export function Header() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <Link
             href="/early-access"
             onClick={() => setMenuOpen(false)}
@@ -88,7 +89,7 @@ export function Header() {
       {menuOpen ? (
         <div
           id="mobile-menu"
-          className="border-t border-line bg-ink px-5 pb-6 pt-4 shadow-card lg:hidden"
+          className="border-t border-line bg-ink px-5 pb-6 pt-4 shadow-card xl:hidden"
         >
           <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col">
             {NAV_LINKS.map((link) => (

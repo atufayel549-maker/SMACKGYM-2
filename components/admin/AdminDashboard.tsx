@@ -15,7 +15,7 @@ import { FoundingAthleteReviewPanel } from '@/components/admin/FoundingAthleteRe
 import { MarketplaceReadinessPanel } from '@/components/admin/MarketplaceReadinessPanel'
 import { PartnerReviewPanel } from '@/components/admin/PartnerReviewPanel'
 import { PageIntro } from '@/components/PageIntro'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { useDemo } from '@/context/DemoProvider'
 
 export function AdminDashboard() {
@@ -84,6 +84,12 @@ export function AdminDashboard() {
           <CoachReviewPanel />
           <PartnerReviewPanel />
           <MarketplaceReadinessPanel />
+
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <h2 className="text-xl font-bold">Creator programme applications</h2>
+            <p className="mt-3 text-sm leading-6 text-muted">The creator review queue is separate from these demonstration records and requires an authorised administrator account.</p>
+            <ButtonLink href="/creators/review" variant="secondary" className="mt-5">Open creator review queue</ButtonLink>
+          </div>
 
           <p className="flex items-center justify-center gap-2 pb-6 text-center text-xs leading-5 text-muted/70">
             <RotateCcw size={13} aria-hidden="true" />

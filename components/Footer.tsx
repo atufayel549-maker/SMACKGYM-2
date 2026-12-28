@@ -15,6 +15,7 @@ const EXPLORE_LINKS = [
   { label: 'Training Profile', href: '/customer-discovery' },
   { label: 'For Coaches', href: '/coaches' },
   { label: 'For Organisations', href: '/partners' },
+  { label: 'For Creators', href: '/creators' },
   { label: 'Founding Athletes', href: '/founding-athletes' },
 ]
 
