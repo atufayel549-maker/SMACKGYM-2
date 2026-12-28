@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function CoachConfirmationPage() {
-  return <CoachApplicationConfirmation />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Founding Coach Application Status",
+            description:
+              "Simulated Founding Coach application confirmation and review status.",
+            url: "/",
+          }),
+        }}
+      />
+      <CoachApplicationConfirmation />
+    </>
+  )
 }
