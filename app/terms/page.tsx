@@ -135,12 +135,27 @@ const TERMS_SECTIONS: LegalSection[] = [
 
 export default function TermsPage() {
   return (
-    <LegalPage
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Pre-Launch Terms of Use — SMACKGYM",
+            description:
+              "Draft terms for the SMACKGYM pre-launch demonstration and its assessment, access and application journeys.",
+            url: "/",
+          }),
+        }}
+      />
+      <LegalPage
       eyebrow="Terms of use"
       title="Terms of use"
       description="Draft terms for using the SMACKGYM pre-launch demonstration, Performance Check, Training Profile, 30-day experience, coach and organisation application journeys."
       lastUpdated="December 2026"
       sections={TERMS_SECTIONS}
-    />
+      />
+    </>
   )
 }
