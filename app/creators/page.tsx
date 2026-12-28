@@ -13,5 +13,22 @@ export const metadata: Metadata = {
 }
 
 export default function CreatorsPage() {
-  return <CreatorsLanding />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "SMACKGYM Founding Creator Programme",
+            description:
+              "Explore partnership opportunities and apply to join the founding SMACKGYM creator community.",
+            url: "/",
+          }),
+        }}
+      />
+      <CreatorsLanding />
+    </>
+  )
 }
