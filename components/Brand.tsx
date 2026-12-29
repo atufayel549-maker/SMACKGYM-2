@@ -18,8 +18,8 @@ export function Brand({ className }: BrandProps) {
       <img
         src="/images/3edit-managed/chatgpt-image-27-sept-2026-18-37-00-7a16c767f6ee6077f645.png"
         alt="SMACKGYM logo"
-        data-3edit-logo="full"
-        className="h-10 w-auto object-contain"
+        data-3edit-logo="icon"
+        className="h-8 w-auto object-contain"
       />
     </Link>
   )
