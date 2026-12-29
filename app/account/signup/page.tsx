@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { AuthForm } from '@/components/account/AuthForm'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Create Account — SMACKGYM',
   description: 'Create your SMACKGYM account to save your profile and track your performance journey.',
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
 
 function SignupContent() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f6f8fb] px-5 py-14">
+    <main className="flex min-h-screen items-center justify-center bg-white px-5 py-14 text-[#17232c]">
       <AuthForm mode="signup" />
     </main>
   )
