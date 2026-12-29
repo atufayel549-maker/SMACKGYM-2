@@ -16,10 +16,194 @@
         "enabled": true,
         "entities": [
           {
+            "entityName": "adminRecord",
+            "tableName": "admin_records",
+            "purpose": "Generic admin dashboard records: one row per created item on any SMACK COMMAND screen (tasks, leads, content cases, uploads etc), keyed by the screen that created it",
+            "fields": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "required": true
+              },
+              {
+                "name": "user_id",
+                "type": "uuid",
+                "required": true
+              },
+              {
+                "name": "view_key",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "title",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "subtitle",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "detail",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "media_url",
+                "type": "text",
+                "required": false
+              }
+            ],
+            "status": "planned",
+            "source": "ai-planned",
+            "accessIntent": {
+              "version": 1,
+              "rowScope": {
+                "kind": "owner_column",
+                "column": "user_id"
+              },
+              "operations": {
+                "select": {
+                  "admin": true
+                },
+                "insert": {
+                  "admin": true
+                },
+                "update": {
+                  "admin": true
+                },
+                "delete": {
+                  "admin": true
+                }
+              },
+              "adminRoles": [
+                "admin",
+                "owner"
+              ]
+            }
+          },
+          {
+            "entityName": "contentitem",
+            "tableName": "contentitems",
+            "purpose": "Content Studio items: blog articles and other content created, reviewed and published by administrators",
+            "fields": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "required": true
+              },
+              {
+                "name": "title",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "slug",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "kind",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "summary",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "body",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "destination",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "owner",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "brand",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "media_url",
+                "type": "text",
+                "required": false
+              }
+            ],
+            "status": "planned",
+            "source": "ai-planned",
+            "accessIntent": {
+              "version": 1,
+              "operations": {
+                "select": {
+                  "admin": true
+                },
+                "insert": {
+                  "admin": true
+                },
+                "update": {
+                  "admin": true
+                },
+                "delete": {
+                  "admin": true
+                }
+              },
+              "adminRoles": [
+                "admin",
+                "owner"
+              ]
+            }
+          },
+          {
             "entityName": "creatorapplication",
             "tableName": "creatorapplications",
             "purpose": "Creator and partner applications submitted through the public /creators form, for administrator review",
             "fields": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "required": true
+              },
               {
                 "name": "user_id",
                 "type": "uuid",
@@ -89,6 +273,16 @@
                 "name": "privacy_version",
                 "type": "text",
                 "required": false
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "required": true
               }
             ],
             "status": "planned",
@@ -127,6 +321,11 @@
             "purpose": "Status history for creator applications, recorded by administrators in the review queue",
             "fields": [
               {
+                "name": "id",
+                "type": "uuid",
+                "required": true
+              },
+              {
                 "name": "user_id",
                 "type": "uuid",
                 "required": false
@@ -139,6 +338,16 @@
               {
                 "name": "status",
                 "type": "text",
+                "required": true
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
                 "required": true
               }
             ],
@@ -172,102 +381,27 @@
             }
           },
           {
-            "entityName": "contentitem",
-            "tableName": "contentitems",
-            "purpose": "Content Studio items: blog articles and other content created, reviewed and published by administrators",
+            "entityName": "profile",
+            "tableName": "profile",
+            "purpose": "",
             "fields": [
               {
-                "name": "title",
-                "type": "text",
-                "required": true
-              },
-              {
-                "name": "slug",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "kind",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "summary",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "body",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "status",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "destination",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "owner",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "brand",
-                "type": "text",
-                "required": false
-              }
-            ],
-            "status": "planned",
-            "source": "ai-planned",
-            "accessIntent": {
-              "version": 1,
-              "operations": {
-                "select": {
-                  "admin": true
-                },
-                "insert": {
-                  "admin": true
-                },
-                "update": {
-                  "admin": true
-                },
-                "delete": {
-                  "admin": true
-                }
-              },
-              "adminRoles": [
-                "admin",
-                "owner"
-              ]
-            }
-          },
-          {
-            "entityName": "adminRecord",
-            "tableName": "admin_records",
-            "purpose": "Generic admin dashboard records: one row per created item on any SMACK COMMAND screen (tasks, leads, content cases, uploads etc), keyed by the screen that created it",
-            "fields": [
-              {
-                "name": "user_id",
+                "name": "id",
                 "type": "uuid",
                 "required": true
               },
               {
-                "name": "view_key",
+                "name": "name",
                 "type": "text",
-                "required": true
+                "required": false
               },
               {
-                "name": "title",
+                "name": "email",
                 "type": "text",
-                "required": true
+                "required": false
               },
               {
-                "name": "subtitle",
+                "name": "role",
                 "type": "text",
                 "required": false
               },
@@ -277,38 +411,23 @@
                 "required": false
               },
               {
-                "name": "detail",
-                "type": "text",
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "updated_at",
+                "type": "timestamp with time zone",
+                "required": true
+              },
+              {
+                "name": "staff_permissions",
+                "type": "jsonb",
                 "required": false
               }
             ],
             "status": "planned",
-            "source": "ai-planned",
-            "accessIntent": {
-              "version": 1,
-              "rowScope": {
-                "kind": "owner_column",
-                "column": "user_id"
-              },
-              "operations": {
-                "select": {
-                  "admin": true
-                },
-                "insert": {
-                  "admin": true
-                },
-                "update": {
-                  "admin": true
-                },
-                "delete": {
-                  "admin": true
-                }
-              },
-              "adminRoles": [
-                "admin",
-                "owner"
-              ]
-            }
+            "source": "ai-planned"
           }
         ]
       },

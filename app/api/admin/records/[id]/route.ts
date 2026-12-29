@@ -9,6 +9,7 @@ type UpdateInput = {
   subtitle?: unknown
   status?: unknown
   detail?: unknown
+  mediaUrl?: unknown
 }
 
 function text(value: unknown): string | null {
@@ -33,6 +34,7 @@ export async function PATCH(
     if (text(payload.subtitle) !== null) patch.subtitle = text(payload.subtitle)
     if (text(payload.status) !== null) patch.status = text(payload.status)
     if (text(payload.detail) !== null) patch.detail = text(payload.detail)
+    if (typeof payload.mediaUrl === 'string') patch.media_url = payload.mediaUrl.trim() || null
     if (!Object.keys(patch).length) {
       return Response.json({ ok: false, error: 'Nothing to update.' }, { status: 400 })
     }

@@ -10,6 +10,7 @@ type RecordInput = {
   subtitle?: unknown
   status?: unknown
   detail?: unknown
+  mediaUrl?: unknown
 }
 
 function text(value: unknown, fallback = ''): string {
@@ -24,6 +25,7 @@ function toRow(record: Record<string, unknown>) {
     subtitle: text(record.subtitle),
     status: text(record.status, 'Draft'),
     detail: text(record.detail),
+    mediaUrl: text(record.media_url),
     created: record.created_at ? new Date(String(record.created_at)).toISOString().slice(0, 10) : '',
   }
 }
@@ -74,6 +76,7 @@ export async function POST(request: Request) {
       subtitle: text(payload.subtitle),
       status: text(payload.status, 'Draft'),
       detail: text(payload.detail),
+      media_url: text(payload.mediaUrl),
     })
     if (!result.ok) {
       return Response.json({ ok: false, error: result.error || 'The record could not be saved.' }, { status: 503 })

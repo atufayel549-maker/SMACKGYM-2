@@ -112,12 +112,25 @@ const _KEY: string = 'sb_publishable_QhpAXkDAoTDgM-tX052VhA_Gjl7mFgJ'
 const _PROJECT_ID: string = 'proj_1798218493333'
 const _ADMIN: string = ''
 const _ENTITY_MAP: Record<string, string> = {
+    "adminRecord": "admin_records",
+    "contentitem": "contentitems",
     "creatorapplication": "creatorapplications",
     "creatorreview": "creatorreviews",
-    "contentitem": "contentitems",
-    "adminRecord": "admin_records"
+    "profile": "profile"
   }
 const _ENTITY_ACCESS: Record<string, { hasAdminRead?: boolean; hasOwnerRead?: boolean; publicRead?: boolean; registryVerified?: boolean }> = {
+    "adminRecord": {
+      "hasAdminRead": true,
+      "hasOwnerRead": false,
+      "publicRead": false,
+      "registryVerified": true
+    },
+    "contentitem": {
+      "hasAdminRead": true,
+      "hasOwnerRead": false,
+      "publicRead": false,
+      "registryVerified": true
+    },
     "creatorapplication": {
       "hasAdminRead": true,
       "hasOwnerRead": false,
@@ -130,22 +143,14 @@ const _ENTITY_ACCESS: Record<string, { hasAdminRead?: boolean; hasOwnerRead?: bo
       "publicRead": false,
       "registryVerified": true
     },
-    "contentitem": {
+    "profile": {
       "hasAdminRead": true,
-      "hasOwnerRead": false,
-      "publicRead": false,
-      "registryVerified": true
-    },
-    "adminRecord": {
-      "hasAdminRead": true,
-      "hasOwnerRead": false,
-      "publicRead": false,
       "registryVerified": true
     }
   }
 const _STORAGE_RESOURCES: Record<string, StorageResource> = {}
 /** Entity names whose tables have a user_id column. Runtime auto-injects on create. */
-const _USER_ENTITIES = new Set<string>(["creatorapplication","creatorreview","adminRecord"])
+const _USER_ENTITIES = new Set<string>(["adminRecord","creatorapplication","creatorreview"])
 // IN-filter safety bounds. A request exceeding these is rejected, never silently widened.
 const _IN_COLUMN_RE = /^[a-zA-Z_][a-zA-Z0-9_]*$/
 const _IN_MAX_VALUES = 200

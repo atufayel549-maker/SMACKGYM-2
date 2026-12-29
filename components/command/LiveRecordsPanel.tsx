@@ -11,6 +11,7 @@ interface RecordRow {
   subtitle: string
   status: string
   detail: string
+  mediaUrl?: string
   created: string
 }
 
@@ -31,6 +32,9 @@ export function LiveRecordsPanel({ view, onClose }: { view: ViewDef; onClose?: (
   const [subtitle, setSubtitle] = useState('')
   const [status, setStatus] = useState('Draft')
   const [detail, setDetail] = useState('')
+  const [mediaFile, setMediaFile] = useState<File | null>(null)
+  const [mediaPreview, setMediaPreview] = useState('')
+  const [uploading, setUploading] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async () => {
@@ -62,6 +66,8 @@ export function LiveRecordsPanel({ view, onClose }: { view: ViewDef; onClose?: (
     setSubtitle('')
     setStatus('Draft')
     setDetail('')
+    setMediaFile(null)
+    setMediaPreview('')
   }
 
   function openEdit(row: RecordRow) {
@@ -70,6 +76,8 @@ export function LiveRecordsPanel({ view, onClose }: { view: ViewDef; onClose?: (
     setSubtitle(row.subtitle)
     setStatus(row.status || 'Draft')
     setDetail(row.detail)
+    setMediaFile(null)
+    setMediaPreview(row.mediaUrl || '')
     setError('')
     setNotice('')
   }
@@ -86,15 +94,30 @@ export function LiveRecordsPanel({ view, onClose }: { view: ViewDef; onClose?: (
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (busy) return
+    const isEdit = editingId !== ''
     setBusy(true)
+    setUploading(false)
     setError('')
     setNotice('')
     try {
-      const isEdit = editingId !== ''
+      let mediaUrl = ''
+      if (mediaFile) {
+        setUploading(true)
+        const body = new FormData()
+        body.append('file', mediaFile)
+        const uploadResponse = await fetch('/api/admin/upload', { method: 'POST', body })
+        const uploadPayload = (await uploadResponse.json()) as { ok?: boolean; url?: string; error?: string }
+        if (!uploadResponse.ok || !uploadPayload.ok || !uploadPayload.url) {
+          setUploading(false)
+          setError(uploadPayload.error || 'The file could not be uploaded — try a smaller image or video.')
+          return
+        }
+        mediaUrl = uploadPayload.url
+      }
       const response = await fetch(isEdit ? `/api/admin/records/${editingId}` : '/api/admin/records', {
         method: isEdit ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ viewKey: view.key, title, subtitle, status, detail }),
+        body: JSON.stringify({ viewKey: view.key, title, subtitle, status, detail, mediaUrl }),
       })
       const payload = (await response.json()) as { ok?: boolean; error?: string }
       if (!response.ok || !payload.ok) {
@@ -174,6 +197,35 @@ export function LiveRecordsPanel({ view, onClose }: { view: ViewDef; onClose?: (
             placeholder="Draft, In review, Approved…"
             className={fieldClass()}
           />
+        </div>
+
+        <div>
+          <label htmlFor={`rec-media-${view.key}`} className={labelClass()}>Image or video</label>
+          <input
+            id={`rec-media-${view.key}`}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime"
+            onChange={(event) => {
+              const picked = event.target.files?.[0] ?? null
+              setMediaFile(picked)
+              if (picked) setMediaPreview(URL.createObjectURL(picked))
+              else setMediaPreview('')
+            }}
+            className="block w-full cursor-pointer text-[11px] text-[#394957] file:mr-3 file:cursor-pointer file:rounded-[8px] file:border-0 file:bg-[#f2f5f8] file:px-3 file:py-2 file:text-[11px] file:font-bold file:text-[#17232c] hover:file:bg-[#e9edf2]"
+          />
+          {mediaPreview && (
+            <div className="mt-2 overflow-hidden rounded-[10px] border border-[#e6eaf0] bg-[#f9fafc]">
+              {mediaFile?.type.startsWith('video/') || !mediaPreview.startsWith('blob:') && mediaPreview.endsWith('.mp4') ? (
+                <video src={mediaPreview} controls className="max-h-52 w-full" />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={mediaPreview} alt="Chosen file preview" className="max-h-52 w-full object-contain" />
+              )}
+            </div>
+          )}
+          {!mediaFile && !isEdit && (
+            <p className="mt-1 text-[10px] text-[#8997a5]">JPG, PNG, WebP, GIF or MP4 — up to 100 MB. Optional.</p>
+          )}
         </div>
 
         {view.fields.length > 2 && (
