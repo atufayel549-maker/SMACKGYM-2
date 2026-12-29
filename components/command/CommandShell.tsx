@@ -6,6 +6,7 @@ import { Search } from 'lucide-react'
 import { threeedit } from '@/lib/threeedit'
 import { COMMAND_MANIFEST, findDepartment, findViewByRoute } from '@/lib/command'
 import { CommandView } from '@/components/command/CommandView'
+import { LiveApplications } from '@/components/command/LiveApplications'
 
 type Access = 'loading' | 'offline' | 'login' | 'denied' | 'admin'
 
@@ -184,7 +185,11 @@ export function CommandShell({ pathname }: { pathname: string }) {
             ))}
           </div>
 
-          <CommandView view={currentView} />
+          {currentView.route === '/admin/partnerships/applications' ? (
+            <LiveApplications />
+          ) : (
+            <CommandView view={currentView} />
+          )}
 
           <div className="mt-6 grid gap-3 md:grid-cols-3">
             <InfoCard title="Navigation" text={department.nav} />
