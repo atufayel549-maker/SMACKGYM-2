@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Activity } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
 interface BrandProps {
@@ -16,12 +15,12 @@ export function Brand({ className }: BrandProps) {
         className,
       )}
     >
-      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime text-ink">
-        <Activity size={22} strokeWidth={2.7} aria-hidden="true" />
-      </span>
-      <span>
-        SMACK<span className="text-lime">GYM</span>
-      </span>
+      <img
+        src="/images/3edit-managed/chatgpt-image-27-sept-2026-18-37-00-7a16c767f6ee6077f645.png"
+        alt="SMACKGYM logo"
+        data-3edit-logo="full"
+        className="h-10 w-auto object-contain"
+      />
     </Link>
   )
 }
