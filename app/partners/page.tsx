@@ -3,13 +3,14 @@ import { PartnersLanding } from '@/components/partners/PartnersLanding'
 
 export const metadata: Metadata = {
   openGraph: {
-    title: "Help Shape Better Athlete Support with SMACKGYM",
-    description: "We’re developing tools to connect coaches, athletes and performance information. Share your organisation’s challenges and explore a founding partnership.",
+    images: [{ url: "/images/3edit-managed/chatgpt-image-27-sept-2026-18-35-25-590a215cd245f8c41640.png", width: 1200, height: 630 }],
+    title: "Shape Better Athlete Support with SMACKGYM",
+    description: "We're building tools to connect coaches, athletes, and performance data. Tell us about your organisation's goals and explore a founding partnership.",
   },
   keywords: "sports organisations, founding partner programme, athlete performance, coaching technology, sports academies",
-  title: { absolute: "For Sports Organisations & Founding Partners — SMACKGYM" },
+  title: { absolute: "SMACKGYM Partners: Founding Partner Programme"},
   description:
-    "Explore SMACKGYM’s planned tools for coaches and athletes. Tell us about your organisation’s performance challenges and enquire about becoming a Founding Partner.",
+    "Explore planned athlete performance tools for coaches and teams. Share your challenges to explore a founding partnership with SMACKGYM.",
 }
 
 export default function PartnersPage() {

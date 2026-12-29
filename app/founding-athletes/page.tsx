@@ -3,13 +3,14 @@ import { FoundingLanding } from '@/components/founding/FoundingLanding'
 
 export const metadata: Metadata = {
   openGraph: {
-    title: "Help Shape SMACKGYM as a Founding Athlete",
-    description: "Train with purpose? Join the proposed 28-day pilot, test the early product and share honest feedback. See what’s involved and apply.",
+    images: [{ url: "/images/3edit-managed/chatgpt-image-27-sept-2026-18-35-25-590a215cd245f8c41640.png", width: 1200, height: 630 }],
+    title: "Help Shape the Future of SMACKGYM",
+    description: "Become a Founding Athlete. Test early tools, share feedback, and influence what we build next in our 28-day pilot.",
   },
-  keywords: "smackgym founding athletes, founding athlete programme, early product testing, athlete feedback, 28-day pilot",
+  keywords: "smackgym founding athlete, early product testing, 28-day pilot, athlete feedback program, limited spots",
   title: { absolute: "Founding Athlete Programme — SMACKGYM" },
   description:
-    "Apply to test SMACKGYM’s early product, share weekly feedback and help shape what comes next. Explore the proposed 28-day Founding Athlete pilot.",
+    "Join our 28-day pilot to test early products and shape future features. No purchase required. Apply now for limited spots.",
 }
 
 export default function FoundingAthletesPage() {

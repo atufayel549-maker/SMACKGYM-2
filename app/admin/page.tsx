@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import { AdminDashboard } from '@/components/admin/AdminDashboard'
+import { CommandShell } from '@/components/command/CommandShell'
 
 export const metadata: Metadata = {
-  title: 'Internal Review Dashboard',
-  description:
-    'Demo-only internal review view for SMACKGYM customer intelligence, applications, partnerships and 30-day experience tracking.',
+  title: 'SMACK COMMAND — Admin',
+  description: 'Authorised administrator workspace for SMACKGYM pre-launch operations.',
   robots: {
     index: false,
     follow: false,
@@ -12,5 +11,5 @@ export const metadata: Metadata = {
 }
 
 export default function AdminPage() {
-  return <AdminDashboard />
+  return <CommandShell pathname="/admin" />
 }
