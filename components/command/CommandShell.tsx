@@ -7,6 +7,7 @@ import { threeedit } from '@/lib/threeedit'
 import { COMMAND_MANIFEST, findDepartment, findViewByRoute } from '@/lib/command'
 import { CommandView } from '@/components/command/CommandView'
 import { LiveApplications } from '@/components/command/LiveApplications'
+import { LiveContentStudio } from '@/components/command/LiveContentStudio'
 
 type Access = 'loading' | 'offline' | 'login' | 'denied' | 'admin'
 
@@ -187,6 +188,12 @@ export function CommandShell({ pathname }: { pathname: string }) {
 
           {currentView.route === '/admin/partnerships/applications' ? (
             <LiveApplications />
+          ) : [
+              '/admin/content/create-content',
+              '/admin/content/blogs',
+              '/admin/content/publish',
+            ].includes(currentView.route) ? (
+            <LiveContentStudio route={currentView.route} />
           ) : (
             <CommandView view={currentView} />
           )}

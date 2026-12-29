@@ -113,7 +113,8 @@ const _PROJECT_ID: string = 'proj_1798218493333'
 const _ADMIN: string = ''
 const _ENTITY_MAP: Record<string, string> = {
     "creatorapplication": "creatorapplications",
-    "creatorreview": "creatorreviews"
+    "creatorreview": "creatorreviews",
+    "contentitem": "contentitems"
   }
 const _ENTITY_ACCESS: Record<string, { hasAdminRead?: boolean; hasOwnerRead?: boolean; publicRead?: boolean; registryVerified?: boolean }> = {
     "creatorapplication": {
@@ -123,6 +124,12 @@ const _ENTITY_ACCESS: Record<string, { hasAdminRead?: boolean; hasOwnerRead?: bo
       "registryVerified": true
     },
     "creatorreview": {
+      "hasAdminRead": true,
+      "hasOwnerRead": false,
+      "publicRead": false,
+      "registryVerified": true
+    },
+    "contentitem": {
       "hasAdminRead": true,
       "hasOwnerRead": false,
       "publicRead": false,

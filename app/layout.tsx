@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { DemoProvider } from '@/context/DemoProvider'
 import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
+import { SiteFooter } from '@/components/SiteFooter'
 import { DemoPanel } from '@/components/DemoPanel'
 
 const anton = localFont({
@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content" className="min-h-screen pt-[72px]">
             {children}
           </main>
-          <Footer />
+          <SiteFooter />
           <DemoPanel />
         </DemoProvider>
       </body>

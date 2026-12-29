@@ -170,6 +170,81 @@
                 "owner"
               ]
             }
+          },
+          {
+            "entityName": "contentitem",
+            "tableName": "contentitems",
+            "purpose": "Content Studio items: blog articles and other content created, reviewed and published by administrators",
+            "fields": [
+              {
+                "name": "title",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "slug",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "kind",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "summary",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "body",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "destination",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "owner",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "brand",
+                "type": "text",
+                "required": false
+              }
+            ],
+            "status": "planned",
+            "source": "ai-planned",
+            "accessIntent": {
+              "version": 1,
+              "operations": {
+                "select": {
+                  "admin": true
+                },
+                "insert": {
+                  "admin": true
+                },
+                "update": {
+                  "admin": true
+                },
+                "delete": {
+                  "admin": true
+                }
+              },
+              "adminRoles": [
+                "admin",
+                "owner"
+              ]
+            }
           }
         ]
       },
