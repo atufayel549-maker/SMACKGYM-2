@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, LogOut, Menu, UserRound, X } from 'lucide-react'
 import { Brand } from '@/components/Brand'
 import { cn } from '@/lib/cn'
+import { threeedit } from '@/lib/threeedit'
 
 const NAV_LINKS = [
   { label: 'How It Works', href: '/#how-it-works', match: '/' },
@@ -19,16 +20,54 @@ const NAV_LINKS = [
 export function Header() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [session, setSession] = useState<{ name: string; email: string } | null>(null)
+  const [accountOpen, setAccountOpen] = useState(false)
+  const accountRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let active = true
+    if (typeof window === 'undefined') return
+    void threeedit.auth.getSession().then((current) => {
+      if (!active || !current) return
+      setSession({ name: current.name, email: current.email })
+    }).catch(() => {
+      // ignore — header simply stays signed-out until a session appears
+    })
+    const unsubscribe = threeedit.auth.onSessionChange((current) => {
+      if (active) setSession(current ? { name: current.name, email: current.email } : null)
+    })
+    return () => { active = false; unsubscribe() }
+  }, [])
 
   useEffect(() => {
     setMenuOpen(false)
+    setAccountOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!accountOpen) return
+    function onClick(event: MouseEvent) {
+      if (accountRef.current && !accountRef.current.contains(event.target as Node)) setAccountOpen(false)
+    }
+    document.addEventListener('mousedown', onClick)
+    return () => document.removeEventListener('mousedown', onClick)
+  }, [accountOpen])
 
   const isActive = (match: string) => {
     if (match === '/') {
       return pathname === '/'
     }
     return pathname.startsWith(match)
+  }
+
+  async function handleSignOut() {
+    setAccountOpen(false)
+    try {
+      await threeedit.auth.logout()
+    } catch {
+      // ignore — redirect happens regardless
+    }
+    window.location.href = '/'
   }
 
   return (
@@ -59,6 +98,36 @@ export function Header() {
             Join the waiting list
             <ArrowUpRight size={15} strokeWidth={2.8} aria-hidden="true" />
           </Link>
+
+          {session ? (
+            <div className="relative" ref={accountRef}>
+              <button
+                type="button"
+                onClick={() => setAccountOpen((open) => !open)}
+                aria-expanded={accountOpen}
+                className="flex items-center gap-2 rounded-full border border-line px-3 py-2 text-xs font-bold text-white transition hover:border-lime"
+              >
+                <UserRound size={15} aria-hidden="true" />
+                <span className="max-w-[90px] truncate">{session.name || 'Account'}</span>
+                <ChevronDown size={14} aria-hidden="true" />
+              </button>
+              {accountOpen && (
+                <div className="absolute right-0 top-full mt-2 w-52 overflow-hidden rounded-xl border border-line bg-ink shadow-card">
+                  <p className="border-b border-line/70 px-4 py-3 text-xs font-bold text-white">{session.name || 'Account'}</p>
+                  <Link href="/account" onClick={() => setAccountOpen(false)} className="flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-muted transition hover:bg-surface hover:text-white">
+                    <UserRound size={16} aria-hidden="true" /> Your account
+                  </Link>
+                  <button type="button" onClick={handleSignOut} className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm font-semibold text-muted transition hover:bg-surface hover:text-white">
+                    <LogOut size={16} aria-hidden="true" /> Sign out
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link href="/account/login" className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-xs font-extrabold uppercase tracking-[0.12em] text-white transition hover:border-lime">
+              Sign in
+            </Link>
+          )}
         </nav>
 
         <div className="flex items-center gap-2 xl:hidden">
