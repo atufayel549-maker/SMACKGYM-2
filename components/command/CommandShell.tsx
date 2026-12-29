@@ -103,7 +103,7 @@ export function CommandShell({ pathname }: { pathname: string }) {
     : []
 
   return (
-    <div className="min-h-screen bg-[#f6f8fb] text-[13px] text-[#17232c]">
+    <div className="-mt-[72px] min-h-screen bg-[#f6f8fb] text-[13px] text-[#17232c]">
       <aside className="fixed inset-y-0 left-0 z-20 flex w-[262px] flex-col border-r border-[#e6eaf0] bg-white">
         <div className="border-b border-[#e6eaf0] px-[22px] pb-4 pt-7">
           <p className="text-[22px] font-black tracking-[-1.2px] text-[#17232c]">

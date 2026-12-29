@@ -60,6 +60,10 @@ export function Header() {
     return pathname.startsWith(match)
   }
 
+  if (pathname.startsWith('/admin')) {
+    return null
+  }
+
   async function handleSignOut() {
     setAccountOpen(false)
     try {
