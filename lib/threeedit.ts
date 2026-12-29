@@ -114,7 +114,8 @@ const _ADMIN: string = ''
 const _ENTITY_MAP: Record<string, string> = {
     "creatorapplication": "creatorapplications",
     "creatorreview": "creatorreviews",
-    "contentitem": "contentitems"
+    "contentitem": "contentitems",
+    "adminRecord": "admin_records"
   }
 const _ENTITY_ACCESS: Record<string, { hasAdminRead?: boolean; hasOwnerRead?: boolean; publicRead?: boolean; registryVerified?: boolean }> = {
     "creatorapplication": {
@@ -134,11 +135,17 @@ const _ENTITY_ACCESS: Record<string, { hasAdminRead?: boolean; hasOwnerRead?: bo
       "hasOwnerRead": false,
       "publicRead": false,
       "registryVerified": true
+    },
+    "adminRecord": {
+      "hasAdminRead": true,
+      "hasOwnerRead": false,
+      "publicRead": false,
+      "registryVerified": true
     }
   }
 const _STORAGE_RESOURCES: Record<string, StorageResource> = {}
 /** Entity names whose tables have a user_id column. Runtime auto-injects on create. */
-const _USER_ENTITIES = new Set<string>(["creatorapplication","creatorreview"])
+const _USER_ENTITIES = new Set<string>(["creatorapplication","creatorreview","adminRecord"])
 // IN-filter safety bounds. A request exceeding these is rejected, never silently widened.
 const _IN_COLUMN_RE = /^[a-zA-Z_][a-zA-Z0-9_]*$/
 const _IN_MAX_VALUES = 200

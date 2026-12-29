@@ -1,4 +1,6 @@
 import { BrandTag, GateNote, StatusPill } from '@/components/command/CommandBits'
+import { useState } from 'react'
+import { LiveRecordsPanel } from '@/components/command/LiveRecordsPanel'
 import type { CommandRow, CommandView as ViewDef } from '@/lib/command'
 
 function RowList({ view }: { view: ViewDef }) {
@@ -230,6 +232,7 @@ function SettingsView({ view }: { view: ViewDef }) {
 }
 
 export function CommandView({ view }: { view: ViewDef }) {
+  const [showForm, setShowForm] = useState(false)
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -239,11 +242,16 @@ export function CommandView({ view }: { view: ViewDef }) {
         </div>
         <button
           type="button"
+          onClick={() => setShowForm(true)}
           className="h-9 shrink-0 rounded-[10px] bg-[#c7ff00] px-4 text-xs font-extrabold text-[#1d2a16] transition hover:brightness-95"
         >
           {view.action}
         </button>
       </div>
+
+      {showForm && (
+        <LiveRecordsPanel view={view} onClose={() => setShowForm(false)} />
+      )}
 
       <GateNote text={view.gate} />
 

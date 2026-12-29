@@ -33,7 +33,8 @@ export type ServerRpcOptions = {
 const _ENTITY_MAP: Record<string, string> = {
   "creatorapplication": "creatorapplications",
   "creatorreview": "creatorreviews",
-  "contentitem": "contentitems"
+  "contentitem": "contentitems",
+  "adminRecord": "admin_records"
 }
 const _COLUMN_RE = /^[a-zA-Z_][a-zA-Z0-9_]*$/
 const _SETTING_KEY_RE = /^[a-z][a-z0-9_]{0,80}$/

@@ -245,6 +245,70 @@
                 "owner"
               ]
             }
+          },
+          {
+            "entityName": "adminRecord",
+            "tableName": "admin_records",
+            "purpose": "Generic admin dashboard records: one row per created item on any SMACK COMMAND screen (tasks, leads, content cases, uploads etc), keyed by the screen that created it",
+            "fields": [
+              {
+                "name": "user_id",
+                "type": "uuid",
+                "required": true
+              },
+              {
+                "name": "view_key",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "title",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "subtitle",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "detail",
+                "type": "text",
+                "required": false
+              }
+            ],
+            "status": "planned",
+            "source": "ai-planned",
+            "accessIntent": {
+              "version": 1,
+              "rowScope": {
+                "kind": "owner_column",
+                "column": "user_id"
+              },
+              "operations": {
+                "select": {
+                  "admin": true
+                },
+                "insert": {
+                  "admin": true
+                },
+                "update": {
+                  "admin": true
+                },
+                "delete": {
+                  "admin": true
+                }
+              },
+              "adminRoles": [
+                "admin",
+                "owner"
+              ]
+            }
           }
         ]
       },
