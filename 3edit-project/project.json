@@ -1,3 +1,184 @@
 {
-  "name": "SMACKGYM"
+  "name": "SMACKGYM",
+  "backendManifest": {
+    "mode": "backend_planned",
+    "provider": "supabase",
+    "features": {
+      "auth": {
+        "enabled": true,
+        "roles": [
+          "customer",
+          "admin"
+        ],
+        "status": "planned"
+      },
+      "database": {
+        "enabled": true,
+        "entities": [
+          {
+            "entityName": "creatorapplication",
+            "tableName": "creatorapplications",
+            "purpose": "Creator and partner applications submitted through the public /creators form, for administrator review",
+            "fields": [
+              {
+                "name": "user_id",
+                "type": "uuid",
+                "required": false
+              },
+              {
+                "name": "partnership_type",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "full_name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "organisation",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "email",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "country",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "primary_platform",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "profile_url",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "audience_size",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "interests",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "additional_information",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "adult_confirmed",
+                "type": "boolean",
+                "required": true
+              },
+              {
+                "name": "privacy_acknowledged",
+                "type": "boolean",
+                "required": true
+              },
+              {
+                "name": "privacy_version",
+                "type": "text",
+                "required": false
+              }
+            ],
+            "status": "planned",
+            "source": "ai-planned",
+            "accessIntent": {
+              "version": 1,
+              "summary": "Public application form: anyone may submit one; only administrators can read, update or delete.",
+              "rowScope": {
+                "kind": "owner_column",
+                "column": "user_id"
+              },
+              "operations": {
+                "select": {
+                  "admin": true
+                },
+                "insert": {
+                  "public": true
+                },
+                "update": {
+                  "admin": true
+                },
+                "delete": {
+                  "admin": true
+                }
+              },
+              "publicAccessReason": "The /creators application form is a public pre-launch intake submissions are only ever read by administrators.",
+              "adminRoles": [
+                "admin",
+                "owner"
+              ]
+            }
+          },
+          {
+            "entityName": "creatorreview",
+            "tableName": "creatorreviews",
+            "purpose": "Status history for creator applications, recorded by administrators in the review queue",
+            "fields": [
+              {
+                "name": "user_id",
+                "type": "uuid",
+                "required": false
+              },
+              {
+                "name": "application_id",
+                "type": "uuid",
+                "required": true
+              },
+              {
+                "name": "status",
+                "type": "text",
+                "required": true
+              }
+            ],
+            "status": "planned",
+            "source": "ai-planned",
+            "accessIntent": {
+              "version": 1,
+              "summary": "Internal review status rows; only administrators may read or write.",
+              "rowScope": {
+                "kind": "owner_column",
+                "column": "user_id"
+              },
+              "operations": {
+                "select": {
+                  "admin": true
+                },
+                "insert": {
+                  "admin": true
+                },
+                "update": {
+                  "admin": true
+                },
+                "delete": {
+                  "admin": true
+                }
+              },
+              "adminRoles": [
+                "admin",
+                "owner"
+              ]
+            }
+          }
+        ]
+      },
+      "storage": {
+        "enabled": false
+      },
+      "functions": {
+        "enabled": false
+      }
+    }
+  }
 }
