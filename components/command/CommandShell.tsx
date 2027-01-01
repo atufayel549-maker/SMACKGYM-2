@@ -19,8 +19,13 @@ export function CommandShell({ pathname }: { pathname: string }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [query, setQuery] = useState('')
-  const [activeDept, setActiveDept] = useState('founder')
+  const [navigationOpen, setNavigationOpen] = useState(false)
   const epoch = useRef(0)
+
+  useEffect(() => {
+    setNavigationOpen(false)
+    setQuery('')
+  }, [pathname])
 
   const load = useCallback(async () => {
     const version = ++epoch.current
@@ -95,7 +100,6 @@ export function CommandShell({ pathname }: { pathname: string }) {
   const currentView = findViewByRoute(pathname) ?? COMMAND_MANIFEST.views[0]
   if (!currentView) return null
   const department = findDepartment(currentView.dept) ?? COMMAND_MANIFEST.departments[0]
-  const shownDeptKey = activeDept === currentView.dept ? activeDept : currentView.dept
 
   const results = query.trim()
     ? COMMAND_MANIFEST.views.filter((view) =>
@@ -105,7 +109,7 @@ export function CommandShell({ pathname }: { pathname: string }) {
 
   return (
     <div className="-mt-[72px] min-h-screen bg-[#f6f8fb] text-[13px] text-[#17232c]">
-      <aside className="fixed inset-y-0 left-0 z-20 flex w-[262px] flex-col border-r border-[#e6eaf0] bg-white">
+      <aside className="relative z-20 flex w-full flex-col border-b border-[#e6eaf0] bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-[262px] lg:border-b-0 lg:border-r">
         <div className="border-b border-[#e6eaf0] px-[22px] pb-4 pt-7">
           <p className="text-[22px] font-black tracking-[-1.2px] text-[#17232c]">
             SMACK<span className="pl-1 text-xs font-bold tracking-tight text-[#657381]">COMMAND</span>
@@ -115,26 +119,34 @@ export function CommandShell({ pathname }: { pathname: string }) {
           </span>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-2.5 pb-7 pt-3" aria-label="Departments">
+        <button
+          type="button"
+          onClick={() => setNavigationOpen(open => !open)}
+          aria-expanded={navigationOpen}
+          aria-controls="command-departments"
+          className="m-3 rounded-lg border border-[#e6eaf0] px-4 py-3 text-left text-xs font-bold lg:hidden"
+        >
+          {navigationOpen ? 'Close departments' : 'Browse departments'}
+        </button>
+        <nav id="command-departments" className={`${navigationOpen ? 'block' : 'hidden'} max-h-[60vh] flex-1 overflow-y-auto px-2.5 pb-7 pt-3 lg:block lg:max-h-none`} aria-label="Departments">
           {COMMAND_MANIFEST.departments.map((dept) => (
             <DeptNav
-              key={dept.key}
+              key={`${dept.key}:${currentView.dept}`}
               dept={dept}
-              activeKey={shownDeptKey}
+              activeKey={currentView.dept}
               currentRoute={currentView.route}
-              onActivate={() => setActiveDept(dept.key)}
             />
           ))}
         </nav>
 
-        <div className="border-t border-[#e6eaf0] px-4 py-4 text-[11px] text-[#657381]">
+        <div className="hidden border-t border-[#e6eaf0] px-4 py-4 text-[11px] text-[#657381] lg:block">
           <span aria-hidden="true" className="mr-1.5 inline-block h-[7px] w-[7px] rounded-full bg-[#68bd62]" />
           {name} · {department.role}
         </div>
       </aside>
 
-      <div className="ml-[262px] min-w-0">
-        <header className="sticky top-0 z-10 flex h-[75px] items-center gap-5 border-b border-[#e6eaf0] bg-white px-7">
+      <div className="min-w-0 lg:ml-[262px]">
+        <header className="sticky top-0 z-10 flex h-[75px] items-center gap-3 border-b border-[#e6eaf0] bg-white px-4 sm:gap-5 sm:px-7">
           <div className="relative max-w-[540px] flex-1">
             <Search size={15} aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#83909d]" />
             <input
@@ -148,7 +160,7 @@ export function CommandShell({ pathname }: { pathname: string }) {
             {results.length > 0 && (
               <div className="absolute left-0 right-0 top-[45px] overflow-hidden rounded-[10px] border border-[#e6eaf0] bg-white shadow-lg">
                 {results.map((view) => (
-                  <Link key={view.route} href={view.route} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs hover:bg-[#f6f8fa]">
+                  <Link key={view.route} href={view.route} onClick={() => setQuery('')} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs hover:bg-[#f6f8fa]">
                     <span className="font-bold text-[#17232c]">{view.label}</span>
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-[#8997a5]">{departmentName(view.dept)}</span>
                   </Link>
@@ -171,7 +183,7 @@ export function CommandShell({ pathname }: { pathname: string }) {
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1200px] px-7 py-7">
+        <main className="mx-auto max-w-[1200px] px-4 py-7 sm:px-7">
           <div className="mb-5 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#8997a5]">
             <span>Command</span>
             <span aria-hidden="true">/</span>
@@ -213,11 +225,10 @@ function departmentName(key: string): string {
   return findDepartment(key)?.name ?? key
 }
 
-function DeptNav({ dept, activeKey, currentRoute, onActivate }: {
+function DeptNav({ dept, activeKey, currentRoute }: {
   dept: (typeof COMMAND_MANIFEST.departments)[number]
   activeKey: string
   currentRoute: string
-  onActivate: () => void
 }) {
   const [open, setOpen] = useState(activeKey === dept.key)
   const isActive = activeKey === dept.key
@@ -226,10 +237,7 @@ function DeptNav({ dept, activeKey, currentRoute, onActivate }: {
     <div>
       <button
         type="button"
-        onClick={() => {
-          setActiveSafe(open, () => setOpen(!open))
-          onActivate()
-        }}
+        onClick={() => setOpen(value => !value)}
         aria-expanded={open}
         className={`flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-left text-xs font-semibold ${isActive ? 'bg-[#eef8d1] text-[#1d2a16]' : 'text-[#394957] hover:bg-[#f2f5f7]'}`}
       >
@@ -242,6 +250,7 @@ function DeptNav({ dept, activeKey, currentRoute, onActivate }: {
             <Link
               key={tab.route}
               href={tab.route}
+              aria-current={tab.route === currentRoute ? 'page' : undefined}
               className={`block rounded-[7px] px-2.5 py-[7px] text-[11px] ${tab.route === currentRoute ? 'bg-[#f4fae7] font-bold text-[#222f17]' : 'text-[#667583] hover:bg-[#f6f8fa]'}`}
             >
               {tab.label}
@@ -251,10 +260,6 @@ function DeptNav({ dept, activeKey, currentRoute, onActivate }: {
       )}
     </div>
   )
-}
-
-function setActiveSafe(current: boolean, update: () => void) {
-  if (!current) update()
 }
 
 function MetricCard({ metric }: { metric: { label: string; value: string; note: string } }) {

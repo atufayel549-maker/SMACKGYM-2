@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { CommandShell } from '@/components/command/CommandShell'
+import { redirect } from 'next/navigation'
 
 export const metadata: Metadata = {
   title: 'SMACK COMMAND — Admin',
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 }
 
 export default function AdminPage() {
-  return <CommandShell pathname="/admin" />
+  redirect('/admin/founder/decision-brief')
 }

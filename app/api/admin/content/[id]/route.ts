@@ -1,77 +1,37 @@
-import { threeedit } from '@/lib/threeedit'
+import { threeeditServer } from '@/lib/threeeditServer'
+import { adminAccess, answer, readInput } from '@/lib/command/server'
+import { CONTENT_ENTITY, parseDraft, REVIEW_DEPENDENCY, toContentRow } from '@/lib/command/content'
+import { isRecordId } from '@/lib/command/access'
 
 export const runtime = 'nodejs'
+type Context = { params: Promise<{ id: string }> }
 
-const CONTENT_ENTITY = 'contentItem'
-
-type UpdateInput = {
-  title?: unknown
-  slug?: unknown
-  kind?: unknown
-  summary?: unknown
-  body?: unknown
-  status?: unknown
-  destination?: unknown
-  owner?: unknown
-  brand?: unknown
-}
-
-function text(value: unknown): string | null {
-  return typeof value === 'string' && value.trim() ? value.trim() : null
-}
-
-export async function PATCH(
-  request: Request,
-  context: { params: Promise<{ id: string }> },
-) {
+export async function PATCH(request: Request, context: Context) {
   try {
-    const session = await threeedit.auth.getSession()
-    if (!session || !threeedit.roles.isAdmin(session)) {
-      return Response.json({ ok: false, error: 'Administrator access required.' }, { status: 403 })
-    }
-
+    const access = await adminAccess(request)
+    if (!access.ok) return answer(access.status, { ok: false, error: access.error })
     const { id } = await context.params
-    const payload = (await request.json().catch(() => ({}))) as UpdateInput
-
-    const patch: Record<string, unknown> = {}
-    for (const key of ['title', 'slug', 'kind', 'summary', 'body', 'status', 'destination', 'owner', 'brand'] as const) {
-      const value = text(payload[key])
-      if (value !== null) patch[key] = value
+    const input = await readInput(request)
+    if (!isRecordId(id) || !input) return answer(400, { ok: false, error: 'Invalid draft request.' })
+    const parsed = parseDraft(input)
+    if (!parsed.ok) return answer(422, { ok: false, error: parsed.error })
+    if (typeof input.updatedAt !== 'string' || !Number.isFinite(Date.parse(input.updatedAt))) {
+      return answer(409, { ok: false, error: 'Reload the draft before editing so its saved version can be checked.' })
     }
-    if (!Object.keys(patch).length) {
-      return Response.json({ ok: false, error: 'Nothing to update.' }, { status: 400 })
-    }
-
-    const result = await threeedit.data.update(CONTENT_ENTITY, id, patch)
-    if (!result.ok) {
-      return Response.json({ ok: false, error: result.error || 'Content could not be updated.' }, { status: 503 })
-    }
-
-    const record = (result.data && typeof result.data === 'object' ? result.data : {}) as Record<string, unknown>
-    return Response.json({ ok: true, item: record })
-  } catch {
-    return Response.json({ ok: false, error: 'Content could not be updated right now.' }, { status: 503 })
-  }
+    const result = await threeeditServer.data.update(CONTENT_ENTITY, {
+      id: `eq.${id}`, status: 'eq.Draft', updated_at: `eq.${input.updatedAt}`,
+    }, { ...parsed.draft, updated_at: new Date().toISOString() })
+    if (!result.ok) return answer(503, { ok: false, error: 'Your changes could not be confirmed. Your text remains in the editor.' })
+    const record = Array.isArray(result.data) ? result.data[0] : result.data
+    if (!record?.id) return answer(409, { ok: false, error: 'This record changed, is no longer a draft, or no longer exists. Keep your text and reload the saved version.' })
+    return answer(200, { ok: true, item: toContentRow(record) })
+  } catch { return answer(503, { ok: false, error: 'Your changes could not be confirmed.' }) }
 }
 
-export async function DELETE(
-  _request: Request,
-  context: { params: Promise<{ id: string }> },
-) {
+export async function DELETE(request: Request) {
   try {
-    const session = await threeedit.auth.getSession()
-    if (!session || !threeedit.roles.isAdmin(session)) {
-      return Response.json({ ok: false, error: 'Administrator access required.' }, { status: 403 })
-    }
-
-    const { id } = await context.params
-    const result = await threeedit.data.delete(CONTENT_ENTITY, id)
-    if (!result.ok) {
-      return Response.json({ ok: false, error: result.error || 'Content could not be removed.' }, { status: 503 })
-    }
-
-    return Response.json({ ok: true })
-  } catch {
-    return Response.json({ ok: false, error: 'Content could not be removed right now.' }, { status: 503 })
-  }
+    const access = await adminAccess(request)
+    if (!access.ok) return answer(access.status, { ok: false, error: access.error })
+    return answer(409, { ok: false, error: `Permanent content deletion is disabled to preserve history. ${REVIEW_DEPENDENCY}` })
+  } catch { return answer(503, { ok: false, error: 'The request could not be completed.' }) }
 }

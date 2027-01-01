@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { BrandTag, StatusPill } from '@/components/command/CommandBits'
+import { adminFetch } from '@/lib/command/client'
 
 interface ApplicationRow {
   id: string
@@ -16,23 +17,24 @@ interface ApplicationRow {
   created: string
 }
 
-const COLUMNS = ['New', 'In review', 'Approved'] as const
+const COLUMNS = ['Review status unavailable'] as const
 type Column = (typeof COLUMNS)[number]
 
-function columnFor(row: ApplicationRow): Column {
+function columnFor(): Column {
   return COLUMNS[0]
 }
 
 export function LiveApplications() {
   const [rows, setRows] = useState<ApplicationRow[] | null>(null)
   const [error, setError] = useState('')
+  const [hasMore, setHasMore] = useState(false)
 
   useEffect(() => {
     let active = true
     async function load() {
       try {
-        const response = await fetch('/api/admin/applications', { cache: 'no-store' })
-        const payload = (await response.json()) as { ok?: boolean; applications?: ApplicationRow[] }
+        const response = await adminFetch('/api/admin/applications')
+        const payload = (await response.json()) as { ok?: boolean; applications?: ApplicationRow[]; hasMore?: boolean }
         if (!active) return
         if (!response.ok || !payload.ok) {
           setError('Live applications could not be loaded right now.')
@@ -40,6 +42,7 @@ export function LiveApplications() {
           return
         }
         setRows(payload.applications ?? [])
+        setHasMore(Boolean(payload.hasMore))
       } catch {
         if (active) {
           setError('Live applications could not be loaded right now.')
@@ -72,8 +75,7 @@ export function LiveApplications() {
       <div className="rounded-[10px] border border-dashed border-[#e6eaf0] bg-white px-4 py-10 text-center">
         <p className="text-sm font-extrabold text-[#17232c]">No applications yet</p>
         <p className="mx-auto mt-1.5 max-w-md text-xs leading-5 text-[#657381]">
-          This board shows real submissions from the /creators form as they arrive. Once someone applies, their
-          details appear here automatically.
+          No stored applications were returned. Public creator intake is currently disabled.
         </p>
       </div>
     )
@@ -81,9 +83,10 @@ export function LiveApplications() {
 
   return (
     <div className="space-y-4">
+      <p className="rounded-lg bg-amber-50 p-3 text-amber-900">Stored applications only. Review history is not connected to this view; no approval status is inferred. Public intake is disabled.{hasMore ? ' Showing the newest 200 applications.' : ''}</p>
       <div className="grid gap-3 md:grid-cols-3">
         {COLUMNS.map((column) => {
-          const cards = rows.filter((row) => columnFor(row) === column)
+          const cards = rows.filter(() => columnFor() === column)
           return (
             <div key={column} className="rounded-[15px] border border-[#e6eaf0] bg-[#f9fafc] p-3">
               <p className="mb-2.5 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wide text-[#657381]">

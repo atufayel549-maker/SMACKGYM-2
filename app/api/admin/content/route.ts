@@ -1,98 +1,38 @@
-import { threeedit } from '@/lib/threeedit'
+import { threeeditServer } from '@/lib/threeeditServer'
+import { adminAccess, answer, readInput } from '@/lib/command/server'
+import { CONTENT_ENTITY, parseDraft, toContentRow } from '@/lib/command/content'
+import { isRecordId } from '@/lib/command/access'
 
 export const runtime = 'nodejs'
 
-const CONTENT_ENTITY = 'contentItem'
-
-type ContentInput = {
-  title?: unknown
-  slug?: unknown
-  kind?: unknown
-  summary?: unknown
-  body?: unknown
-  status?: unknown
-  destination?: unknown
-  owner?: unknown
-  brand?: unknown
-}
-
-function text(value: unknown, fallback = ''): string {
-  return typeof value === 'string' && value.trim() ? value.trim() : fallback
-}
-
-function toRow(record: Record<string, unknown>) {
-  return {
-    id: String(record.id ?? ''),
-    title: text(record.title, 'Untitled'),
-    slug: text(record.slug),
-    kind: text(record.kind, 'Content'),
-    summary: text(record.summary),
-    body: text(record.body),
-    status: text(record.status, 'Draft'),
-    destination: text(record.destination),
-    owner: text(record.owner),
-    brand: text(record.brand, 'SMACKGYM'),
-    created: record.created_at ? new Date(String(record.created_at)).toISOString().slice(0, 10) : '',
-  }
-}
-
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const session = await threeedit.auth.getSession()
-    if (!session || !threeedit.roles.isAdmin(session)) {
-      return Response.json({ ok: false, error: 'Administrator access required.' }, { status: 403 })
-    }
-
-    const result = await threeedit.data.list(CONTENT_ENTITY, {
-      orderBy: 'created_at',
-      ascending: false,
-      limit: 200,
-    })
-    if (!result.ok) {
-      return Response.json({ ok: false, error: 'Content could not be loaded.' }, { status: 503 })
-    }
-
-    const items = (Array.isArray(result.data) ? result.data : [])
-      .map((record) => toRow(record as Record<string, unknown>))
-      .filter((row) => row.id)
-
-    return Response.json({ ok: true, items })
-  } catch {
-    return Response.json({ ok: false, error: 'Content is temporarily unavailable.' }, { status: 503 })
-  }
+    const access = await adminAccess(request)
+    if (!access.ok) return answer(access.status, { ok: false, error: access.error })
+    const query = new URL(request.url).searchParams
+    const offset = Number(query.get('offset') || 0)
+    if (!Number.isSafeInteger(offset) || offset < 0) return answer(400, { ok: false, error: 'Invalid page.' })
+    const result = await threeeditServer.data.list(CONTENT_ENTITY, { orderBy: 'created_at', ascending: false, limit: 101, offset })
+    if (!result.ok) return answer(503, { ok: false, error: 'Content could not be loaded. Check the content database connection.' })
+    return answer(200, { ok: true, items: result.data.slice(0, 100).map(toContentRow), hasMore: result.data.length > 100 })
+  } catch { return answer(503, { ok: false, error: 'Content is temporarily unavailable.' }) }
 }
 
 export async function POST(request: Request) {
   try {
-    const session = await threeedit.auth.getSession()
-    if (!session || !threeedit.roles.isAdmin(session)) {
-      return Response.json({ ok: false, error: 'Administrator access required.' }, { status: 403 })
-    }
-
-    const payload = (await request.json().catch(() => ({}))) as ContentInput
-    const title = text(payload.title)
-    if (!title) {
-      return Response.json({ ok: false, error: 'A title is required before saving content.' }, { status: 400 })
-    }
-
-    const result = await threeedit.data.create(CONTENT_ENTITY, {
-      title,
-      slug: text(payload.slug),
-      kind: text(payload.kind, 'Content'),
-      summary: text(payload.summary),
-      body: text(payload.body),
-      status: text(payload.status, 'Draft'),
-      destination: text(payload.destination),
-      owner: text(payload.owner, session.name || ''),
-      brand: text(payload.brand, 'SMACKGYM'),
-    })
-    if (!result.ok) {
-      return Response.json({ ok: false, error: result.error || 'Content could not be saved.' }, { status: 503 })
-    }
-
-    const record = (result.data && typeof result.data === 'object' ? result.data : {}) as Record<string, unknown>
-    return Response.json({ ok: true, item: toRow(record) })
-  } catch {
-    return Response.json({ ok: false, error: 'Content could not be saved right now.' }, { status: 503 })
-  }
+    const access = await adminAccess(request)
+    if (!access.ok) return answer(access.status, { ok: false, error: access.error })
+    const input = await readInput(request)
+    if (!input || typeof input.id !== 'string' || !isRecordId(input.id)) return answer(400, { ok: false, error: 'A valid draft identifier and JSON document are required.' })
+    const parsed = parseDraft(input)
+    if (!parsed.ok) return answer(422, { ok: false, error: parsed.error })
+    const existing = await threeeditServer.data.list(CONTENT_ENTITY, { filter: { id: `eq.${input.id}` }, limit: 1 })
+    if (!existing.ok) return answer(503, { ok: false, error: 'The draft could not be checked. Your text has been kept in the editor.' })
+    if (existing.data.length) return answer(409, { ok: false, error: 'This draft already exists. Open it from the content list before saving changes.' })
+    const saved = await threeeditServer.data.insert(CONTENT_ENTITY, { id: input.id, ...parsed.draft, status: 'Draft', owner: access.actor.name })
+    if (!saved.ok) return answer(503, { ok: false, error: 'The draft save was not confirmed. Keep your text and refresh the list before retrying.' })
+    const record = Array.isArray(saved.data) ? saved.data[0] : saved.data
+    if (!record?.id) return answer(503, { ok: false, error: 'The database did not return a saved draft.' })
+    return answer(201, { ok: true, item: toContentRow(record) })
+  } catch { return answer(503, { ok: false, error: 'The draft save was not confirmed.' }) }
 }
