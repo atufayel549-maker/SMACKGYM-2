@@ -7,7 +7,7 @@ function RowList({ view }: { view: ViewDef }) {
   if (!view.rows.length) {
     return (
       <div className="rounded-[10px] border border-dashed border-[#e6eaf0] bg-white px-4 py-8 text-center text-xs text-[#8997a5]">
-        No records yet. Records appear here as they are created.
+        No example records are included in this design reference.
       </div>
     )
   }
@@ -245,7 +245,7 @@ export function CommandView({ view }: { view: ViewDef }) {
           onClick={() => setShowForm(true)}
           className="h-9 shrink-0 rounded-[10px] bg-[#c7ff00] px-4 text-xs font-extrabold text-[#1d2a16] transition hover:brightness-95"
         >
-          {view.action}
+          View saved legacy notes
         </button>
       </div>
 
@@ -253,7 +253,13 @@ export function CommandView({ view }: { view: ViewDef }) {
         <LiveRecordsPanel view={view} onClose={() => setShowForm(false)} />
       )}
 
-      <GateNote text={view.gate} />
+      <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+        This workspace is awaiting its operational connection. The examples below are design references; they do not represent live customers, payments, schedules or completed actions.
+      </p>
+
+      <details className="space-y-4 rounded-xl border border-[#e6eaf0] bg-white p-4">
+      <summary className="cursor-pointer text-xs font-bold text-[#657381]">View planned workspace and example records</summary>
+      <GateNote text={`Planned requirement: ${view.gate}`} />
 
       {view.layout === 'kanban' && <KanbanBoard view={view} />}
       {view.layout === 'funnel' && <FunnelView view={view} />}
@@ -266,6 +272,7 @@ export function CommandView({ view }: { view: ViewDef }) {
       {!['kanban', 'funnel', 'media', 'cards', 'calendar', 'tree', 'leaderboard', 'settings'].includes(view.layout) && (
         <RowList view={view} />
       )}
+      </details>
 
       {view.fields.length > 0 && (
         <details className="rounded-[10px] border border-[#e6eaf0] bg-white px-4 py-3">

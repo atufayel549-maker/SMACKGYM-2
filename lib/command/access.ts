@@ -12,7 +12,7 @@ function record(value: unknown): Record<string, unknown> | null {
 }
 
 // Provider identity and the current profile are authoritative; never trust a client role.
-export async function authorizeAdmin(request: Request, dependencies: AccessDependencies): Promise<AccessResult> {
+export async function authorizeAdmin(request: Request, dependencies: AccessDependencies, department?: string): Promise<AccessResult> {
   try {
     const origin = request.headers.get('origin')
     if (origin && origin !== new URL(request.url).origin) return { ok: false, status: 403, error: 'Use the administrator workspace to make this request.' }
@@ -26,6 +26,12 @@ export async function authorizeAdmin(request: Request, dependencies: AccessDepen
     const profile = record(result.data)
     if (!profile || profile.id !== user.id || profile.role !== 'admin' || (profile.status != null && profile.status !== '' && profile.status !== 'active')) {
       return { ok: false, status: 403, error: 'An active administrator account is required.' }
+    }
+    if (department && profile.staff_permissions != null) {
+      const permissions = record(profile.staff_permissions)
+      if (!permissions || (Object.keys(permissions).length > 0 && permissions[department] !== true)) {
+        return { ok: false, status: 403, error: 'Your account does not have access to this department.' }
+      }
     }
     return { ok: true, actor: { id: user.id, name: typeof profile.name === 'string' ? profile.name : 'Administrator', role: 'admin' } }
   } catch {

@@ -8,6 +8,7 @@ import { COMMAND_MANIFEST, findDepartment, findViewByRoute } from '@/lib/command
 import { CommandView } from '@/components/command/CommandView'
 import { LiveApplications } from '@/components/command/LiveApplications'
 import { LiveContentStudio } from '@/components/command/LiveContentStudio'
+import { isLiveContentRoute } from '@/lib/command/content'
 
 type Access = 'loading' | 'offline' | 'login' | 'denied' | 'admin'
 
@@ -83,14 +84,20 @@ export function CommandShell({ pathname }: { pathname: string }) {
   }
 
   async function handleLogout() {
+    if (busy) return
+    setBusy(true)
+    setError('')
     try {
       await threeedit.auth.logout()
+      ++epoch.current
+      setPassword('')
+      setName('')
+      setAccess('login')
     } catch {
-      // ignore logout transport errors; the session is cleared locally either way
+      setError('Sign out could not be confirmed. Please retry.')
+    } finally {
+      setBusy(false)
     }
-    ++epoch.current
-    setAccess('login')
-    setError('')
   }
 
   if (access === 'loading' || access === 'offline' || access === 'login' || access === 'denied') {
@@ -176,14 +183,16 @@ export function CommandShell({ pathname }: { pathname: string }) {
             <button
               type="button"
               onClick={handleLogout}
+              disabled={busy}
               className="rounded-lg border border-[#e6eaf0] px-3 py-1.5 text-[11px] font-bold text-[#394957] hover:bg-[#f6f8fa]"
             >
-              Sign out
+              {busy ? 'Signing out…' : 'Sign out'}
             </button>
           </div>
         </header>
 
         <main className="mx-auto max-w-[1200px] px-4 py-7 sm:px-7">
+          {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-red-800">{error}</p>}
           <div className="mb-5 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#8997a5]">
             <span>Command</span>
             <span aria-hidden="true">/</span>
@@ -192,28 +201,27 @@ export function CommandShell({ pathname }: { pathname: string }) {
             <span className="text-[#17232c]">{currentView.label}</span>
           </div>
 
-          <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {department.metrics.map((metric) => (
-              <MetricCard key={metric[0]} metric={{ label: metric[0], value: metric[1], note: metric[2] }} />
-            ))}
-          </div>
+          <details className="mb-5 rounded-xl border border-[#e6eaf0] bg-white p-4">
+            <summary className="cursor-pointer text-xs font-bold text-[#657381]">Design reference · example metrics, not live business figures</summary>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {department.metrics.map((metric) => (
+                <MetricCard key={metric[0]} metric={{ label: metric[0], value: metric[1], note: metric[2] }} />
+              ))}
+            </div>
+          </details>
 
           {currentView.route === '/admin/partnerships/applications' ? (
             <LiveApplications />
-          ) : [
-              '/admin/content/create-content',
-              '/admin/content/blogs',
-              '/admin/content/publish',
-            ].includes(currentView.route) ? (
-            <LiveContentStudio route={currentView.route} />
+          ) : isLiveContentRoute(currentView.route) ? (
+            <LiveContentStudio key={currentView.route} route={currentView.route} />
           ) : (
-            <CommandView view={currentView} />
+            <CommandView key={currentView.route} view={currentView} />
           )}
 
           <div className="mt-6 grid gap-3 md:grid-cols-3">
             <InfoCard title="Navigation" text={department.nav} />
-            <InfoCard title="Workflow" text={department.workflow} />
-            <InfoCard title="Access guard" text={department.guard} />
+            <InfoCard title="Planned workflow" text={department.workflow} />
+            <InfoCard title="Planned access rules" text={department.guard} />
           </div>
         </main>
       </div>
@@ -320,7 +328,7 @@ function GateScreen({ access, email, password, error, busy, onEmail, onPassword,
         <div className="rounded-[15px] border border-[#e6eaf0] bg-white p-8 shadow-[0_6px_24px_rgba(21,34,45,.035)]">
           <h1 className="text-lg font-extrabold text-[#17232c]">Admin sign in</h1>
           <p className="mt-1 text-xs leading-5 text-[#657381]">
-            Authorised staff only. Access is limited to administrators and all activity is audited.
+            Authorised administrators only. Each administrator API request checks your account permissions.
           </p>
 
           {error && (

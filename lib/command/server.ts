@@ -2,11 +2,11 @@ import 'server-only'
 import { threeeditServer } from '@/lib/threeeditServer'
 import { authorizeAdmin } from './access'
 
-export function adminAccess(request: Request) {
+export function adminAccess(request: Request, department?: string) {
   return authorizeAdmin(request, {
     getUser: (token) => threeeditServer.auth.getUser(token),
     getProfile: (id) => threeeditServer.data.get('profile', id),
-  })
+  }, department)
 }
 
 export function answer(status: number, body: Record<string, unknown>) {
